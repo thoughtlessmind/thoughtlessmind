@@ -103,7 +103,7 @@ export default function Page() {
 }
 ```
 
-`LinkProps<typeof NextLink>` merges both prop sets, so TypeScript accepts MUI props like `color` and `underline` next to Next.js props like `prefetch` and an object `href`. The second link renders `href="/about?ref=nav"`.
+`LinkProps<typeof NextLink>` merges both prop sets, so TypeScript accepts MUI props like `color` and `underline` next to Next.js props like `prefetch` and an object `href`. MUI types the Link itself with two [function overloads](/blogs/function-overload-in-typescript): one for when you pass `component`, one for when you don't. The second link renders `href="/about?ref=nav"`.
 
 ## Why older answers look different
 
@@ -114,6 +114,12 @@ So a snippet with `passHref` and `legacyBehavior` is written for the old model. 
 The Pages Router has no Server Components, so there `component={NextLink}` works with a direct import and no wrapper file. MUI's Pages Router example also ships an adapter, `NextLinkComposed`, which takes `to` instead of `href` to avoid a naming conflict.
 
 My original answer was the one-liner `<Link component={NextjsLink}>`. At the time I had only confirmed it with react-router and said it might also work with Next.js. With today's `next/link` it does; the App Router adds one client file.
+
+## More MUI answers
+
+- [Remove or restyle the MUI TextField outline](/blogs/mui-textfield-remove-outline)
+- [Why your MUI Divider is not showing in a flex container](/blogs/mui-divider-not-showing)
+- [MUI theme shadows, gradient text and scrollable tabs](/blogs/mui-theme-overrides)
 
 ---
 

@@ -52,22 +52,14 @@
 /* Tokens. Dark is the default; light follows the system until the switch picks one (data-theme on <html>).
    The logo is #ff5f1f in both themes; text orange darkens to #b23c0a on light for AA. */
 :root {
-  --bg: #03060c;
-  --panel: #0d121c;
-  /* The gloss (body::after): light on lacquer, laid over the whole page and scrolling with it. A cool sheen over the
-     top of the page, then soft blooms down the page, left then right, every 180svh. Each glow eases out over several
-     stops, so no edge shows. No grain: the page stays smooth. Over the content, so
-     the drawings' --bg knockouts still match the page under them. None on light. */
-  --gloss:
-    radial-gradient(80% 100% at 50% 0, rgba(160, 190, 255, 0.2), rgba(160, 190, 255, 0.13) 25%, rgba(160, 190, 255, 0.06) 50%, rgba(160, 190, 255, 0.015) 75%, transparent) 0 0 / 100% 120svh no-repeat,
-    radial-gradient(48% 28% at 10% 30%, rgba(160, 190, 255, 0.09), rgba(160, 190, 255, 0.045) 40%, rgba(160, 190, 255, 0.012) 75%, transparent) 0 0 / 100% 180svh repeat-y,
-    radial-gradient(52% 25% at 92% 72%, rgba(160, 190, 255, 0.08), rgba(160, 190, 255, 0.04) 40%, rgba(160, 190, 255, 0.01) 75%, transparent) 0 0 / 100% 180svh repeat-y;
-  /* The overscroll gap (Overscroll.astro): the gloss's top row, held still. The sheen's colour along the page's very
-     top edge, as a band that does not change downwards, so whatever height the pull opens, the gap meets the page
-     top in the same colour and the two read as one surface. Top half only: the page's foot has no sheen. */
-  --gloss-edge: linear-gradient(90deg, rgba(160, 190, 255, 0.015) -10%, rgba(160, 190, 255, 0.06) 10%, rgba(160, 190, 255, 0.13) 30%, rgba(160, 190, 255, 0.2) 50%, rgba(160, 190, 255, 0.13) 70%, rgba(160, 190, 255, 0.06) 90%, rgba(160, 190, 255, 0.015) 110%) 0 0 / 100% 50% no-repeat;
-  /* How the gloss meets the page. Normal on dark (light added over light text). Overlay on light: there a white
-     gloss lifts the pale ground towards white but barely touches dark text, which a normal blend would wash grey. */
+  --bg: #000000;
+  --panel: #0e0e0e;
+  /* The gloss (body::after) is light theme only: a white sheen over the top of the page, then soft blooms down it. Dark
+     is flat black. --gloss-edge is its top row, held still, for the overscroll gap (Overscroll.astro), so the gap meets
+     the page in the same colour. --gloss-blend is overlay on light: it lifts the pale ground towards white but barely
+     touches dark text, which a normal blend would wash grey. */
+  --gloss: none;
+  --gloss-edge: none;
   --gloss-blend: normal;
   --line: rgba(237, 237, 234, 0.1);
   --ink: #ededea;

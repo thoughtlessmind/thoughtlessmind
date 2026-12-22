@@ -75,7 +75,7 @@ Send the policy as `Content-Security-Policy-Report-Only` first. That shows what 
 
 **Do:**
 
-1. Remove every script you don't need from login and checkout pages.
+1. Remove every script you don't need from login and checkout pages. Small touches often need none: [a tooltip works in CSS alone](/blogs/tooltip-using-only-css).
 2. Pin versioned files with a hash:
 
 ```html

@@ -89,6 +89,12 @@ One case `flexItem` can't fix: a horizontal Divider placed directly in a flex ro
 - Flex row, horizontal Divider inside it: move it out of the row, or make it vertical.
 - Still on v4, horizontal Divider in a column: `style={{ width: '100%' }}`.
 
+## More MUI answers
+
+- [Remove or restyle the MUI TextField outline](/blogs/mui-textfield-remove-outline)
+- [Use the MUI Link with the Next.js Link in the App Router](/blogs/mui-link-with-nextjs-link)
+- [MUI theme shadows, gradient text and scrollable tabs](/blogs/mui-theme-overrides)
+
 ---
 
 I first answered this [on Stack Overflow](https://stackoverflow.com/a/65572655) in 2021. The question has been viewed about 31,000 times.

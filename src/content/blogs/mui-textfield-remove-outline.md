@@ -104,6 +104,12 @@ The `sx` rules above work from v5, where `sx` arrived. On v5 you pass the adornm
 
 One more thing from the original question: `disableUnderline` is not an outlined-input prop. Only the standard and filled inputs have it. If you don't need the outlined shape at all, `variant="standard"` with `slotProps={{ input: { disableUnderline: true } }}` gives you a field with no line.
 
+## More MUI answers
+
+- [Use the MUI Link with the Next.js Link in the App Router](/blogs/mui-link-with-nextjs-link)
+- [Why your MUI Divider is not showing in a flex container](/blogs/mui-divider-not-showing)
+- [MUI theme shadows, gradient text and scrollable tabs](/blogs/mui-theme-overrides)
+
 ---
 
 I first answered this [on Stack Overflow](https://stackoverflow.com/a/65163992) in 2020. The question has been viewed about 111,000 times.

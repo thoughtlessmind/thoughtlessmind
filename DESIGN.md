@@ -37,8 +37,8 @@ rule is hand-written); `@theme inline` maps `--sans` and `--mono` into preflight
 
 | Token      | Dark                    | Light                 | Use                       |
 | ---------- | ----------------------- | --------------------- | ------------------------- |
-| `--bg`     | `#03060c`               | `#e4e7eb`             | page (lacquer black / pearl grey) |
-| `--panel`  | `#0d121c`               | `#dde1e6`             | raised surfaces           |
+| `--bg`     | `#000000`               | `#e4e7eb`             | page (pure black / pearl grey) |
+| `--panel`  | `#0e0e0e`               | `#dde1e6`             | raised surfaces           |
 | `--line`   | `rgba(237,237,234,.1)`  | `rgba(20,23,28,.12)`  | hairlines                 |
 | `--ink`    | `#ededea`               | `#14171c`             | text                      |
 | `--muted`  | `#8f8f8a`               | `#555b66`             | secondary text            |
@@ -51,13 +51,13 @@ rule is hand-written); `@theme inline` maps `--sans` and `--mono` into preflight
 | `--frame`  | `--ink` at 16%          | `--ink` at 16%        | the 1px border round post covers (no fill) and the project screenshot |
 | `--tile`   | `#f3f2ee`               | `#ffffff`             | Experience's logo tiles, light in both themes so a black mark reads on dark |
 | `--tile-edge` | `transparent`        | `--line`              | the tile's 1px border, so a white tile still reads on the light page |
-| `--raised` | `--panel`               | `#f6f7f9`             | the Say hi popover, a raised layer (text orange 6.1:1 / 5.5:1 on it) |
+| `--raised` | `--panel`               | `#f6f7f9`             | the Say hi popover, a raised layer (text orange 6.3:1 / 5.5:1 on it) |
 | `--shadow` | `rgba(0,0,0,.55)`       | `rgba(24,32,48,.16)`  | the lifted header's drop shadow, nothing else |
 | `--sel-bg` | `#4f2112`               | `#ebc4b6`             | selected text's ground: the logo orange washed into the page (30% / 26%) |
-| `--gloss`  | cool sheen and blooms   | white sheen and blooms | a layer over the whole page that scrolls with it (`body::after`): a sheen over the top, soft blooms left then right every 180svh, each easing out over several stops |
+| `--gloss`  | none | white sheen and blooms | a layer over the whole page that scrolls with it (`body::after`): a sheen over the top, soft blooms left then right every 180svh, each easing out over several stops |
 | `--gloss-blend` | `normal`           | `overlay`             | how the gloss meets the page: on light, overlay lifts the pale ground towards white but barely touches dark text |
 | `--sig`    | `#ff5f1f` to `#ffb877`  | `#9a3412` to `#c2410c` | the header's written name: a gradient along the writing (large text, 3:1 or better on light) |
-| `--gloss-edge` | the sheen's top row | the sheen's top row | the overscroll gap's ground: `--gloss` along the page's top edge, held as a vertical band (top half of the screen) |
+| `--gloss-edge` | none | the sheen's top row | the overscroll gap's ground: `--gloss` along the page's top edge, held as a vertical band (top half of the screen) |
 | `--sel-ink`| `--ink`                 | `--ink`               | selected text: the text colour (11.5:1 / 11.2:1) |
 
 Dark is the default. Light applies under `prefers-color-scheme: light` unless `data-theme="dark"`, and always under
@@ -67,7 +67,7 @@ footer's star field, never running text.
 Code in posts uses Shiki's `github-dark-default` and `github-light-default` on `--panel`, both themes emitted as
 `--shiki-dark` / `--shiki-light` and picked by the token rules in `prose.css`. The light theme is drawn for white, so a
 transformer in `astro.config.mjs` swaps its comment, keyword and function colours for Primer's next darker step: the
-worst token is 4.9:1 on the light panel and 6.0:1 on the dark one.
+worst token is 4.9:1 on the light panel and 5.9:1 on the dark one.
 
 ## §3 Chrome
 
@@ -266,7 +266,7 @@ lights up or a cursor is stirring it, stopping once every dot is back in place.
 
 ### Overscroll (`components/Overscroll.astro`)
 
-A fixed canvas under the body's background, on the page's own ground: `--bg` under `--gloss-edge`, the gloss's top row as a band that does not change
+A fixed canvas under the body's background, on the page's own ground: `--bg` under `--gloss-edge` (light only), the gloss's top row as a band that does not change
 downwards, so whatever height the pull opens, the gap meets the page top in the same colour and reads as one surface, seen only in the gap a rubber-band overscroll opens past the top or the
 bottom: a fine dot grid, 15px pitch, from 6px off the edge, thinning out over 160px. The pull lights it softly from
 the point on that edge straight above (or below) the pointer, brighter the harder the pull, decaying over about half a second. Every pull sends a ripple

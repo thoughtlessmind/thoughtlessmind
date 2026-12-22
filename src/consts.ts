@@ -1,7 +1,7 @@
 export const SITE = {
   name: 'Rajiv Kumar',
   brand: 'rajiv.me',
-  title: 'Rajiv Kumar, software engineer',
+  title: 'Rajiv Kumar (thoughtlessmind), software engineer in New Delhi',
   description:
     'Software engineer putting language models to work inside real products, and building the web and native apps, backends and infrastructure around them.',
   url: 'https://rajiv.me',

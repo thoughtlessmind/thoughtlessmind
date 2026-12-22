@@ -5,7 +5,7 @@ date: 2021-01-17
 code: 'content: attr(data-tooltip);'
 ---
 
-A tooltip is a cheap way to hand the reader a detail without printing it on the page. Most projects reach for a library to get one. That is fine when you need twenty tooltips with collision detection, but carrying a dependency for two labels on a settings page feels wrong.
+A tooltip is a cheap way to hand the reader a detail without printing it on the page. Most projects reach for a library to get one. That is fine when you need twenty tooltips with collision detection, but carrying a dependency for two labels on a settings page feels wrong. It is also one more package to [lock and keep patched](/blogs/securing-a-web-app-from-ai-attacks#26-lock-your-dependencies).
 
 This post builds a tooltip with one data attribute and a pseudo-element. There is no extra element in the HTML and no JavaScript.
 
