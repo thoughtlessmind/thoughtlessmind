@@ -7,10 +7,9 @@ const socials = [
   ['X', SITE.socials.x],
   ['Stack Overflow', SITE.socials.stackoverflow],
 ];
-// `data-foot` is also the home page's scroll spy hook (the footer counts as Projects there).
 ---
 
-<footer class="foot wrap" data-foot>
+<footer class="foot wrap">
   <div class="foot-row">
     <p class="mail"><a class="ul" href={`mailto:${SITE.email}`} data-umami-event="email">{SITE.email}</a></p>
     <ul class="soc">

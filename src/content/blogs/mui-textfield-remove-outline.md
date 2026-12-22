@@ -1,6 +1,6 @@
 ---
 title: 'How to remove or restyle the MUI TextField outline'
-description: 'The outlined TextField border is a fieldset. Remove or recolour it with sx or the theme in MUI v9, where the old InputProps route is gone.'
+description: "The outlined TextField border is a fieldset. Remove or recolour it with sx or the theme."
 date: 2026-10-07
 code: '.MuiOutlinedInput-notchedOutline'
 ---

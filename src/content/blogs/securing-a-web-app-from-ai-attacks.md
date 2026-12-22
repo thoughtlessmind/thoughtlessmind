@@ -1,6 +1,6 @@
 ---
 title: 30 fixes to secure your web app against AI attackers
-description: 30 security fixes for web apps, from the browser to the database. Each fix starts with what to do, explains why it matters and ends with a quick check.
+description: "30 security fixes for web apps, from the browser to the database, each with a quick check."
 date: 2026-12-22
 code: 'WHERE id = $1 AND org_id = $2'
 ---

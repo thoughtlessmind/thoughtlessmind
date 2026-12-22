@@ -1,6 +1,6 @@
 ---
 // One post as a row: the title, summary, then the date and reading time on the left, the doodle cover on the right (or
-// its line of code, set large, when it has no cover yet); on a phone just the text, as a row. Used by the home page,
+// its line of code, set large, when it has no cover yet); on a phone just the text, as a row (the home page's `lead` post keeps its cover). Used by the home page,
 // /blogs and a post's "More blogs". The
 // cover morphs into the post's own cover on navigation: BaseLayout names it (`data-cover`) only for the card clicked.
 import { cover, iso, minutes, month, type Post } from '../lib/blogs';
@@ -9,13 +9,15 @@ interface Props {
   post: Post;
   /** The cover in the shared right-hand column (`--media`, 2:1) from 721px: the home page and "More blogs". */
   wide?: boolean;
+  /** The home page's large first post: text and cover in two equal columns, the cover kept on a phone. */
+  lead?: boolean;
 }
-const { post, wide = false } = Astro.props;
+const { post, wide = false, lead = false } = Astro.props;
 const { title, description, date, code } = post.data;
 const art = cover(post.id);
 ---
 
-<a class:list={['post', { wide }]} href={`/blogs/${post.id}`}>
+<a class:list={['post', { wide, lead }]} href={`/blogs/${post.id}`}>
   <span class="pc">
     <span class="pt">{title}</span>
     <span class="cs">{description}</span>
@@ -135,25 +137,45 @@ const art = cover(post.id);
       aspect-ratio: 2 / 1;
     }
   }
-  /* Phone: a plain row, no cover. The title, the summary held to two lines, then the date, at the full width. */
+  /* Phone: a plain row, no cover. The title, the summary, then the date, at the full width. */
   @media (max-width: 720px) {
     .post {
       grid-template-columns: minmax(0, 1fr);
       gap: 0;
       padding-block: 20px;
     }
-    .cover {
+    .post:not(.lead) .cover {
       display: none;
     }
     .cs {
-      display: -webkit-box;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 2;
-      overflow: hidden;
       margin-top: 6px;
     }
     .pm {
       margin-top: 10px;
+    }
+  }
+  .lead {
+    padding-bottom: 32px;
+  }
+  .lead .pt {
+    font-size: var(--t-m);
+  }
+  .lead .cs {
+    margin-top: 12px;
+  }
+  @media (min-width: 721px) {
+    .lead {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 48px;
+    }
+  }
+  @media (max-width: 720px) {
+    .lead {
+      gap: 24px;
+      padding-block: 24px;
+    }
+    .lead .cover {
+      order: -1;
     }
   }
 </style>

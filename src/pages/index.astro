@@ -5,64 +5,50 @@ import PostCard from '../components/PostCard.astro';
 import { SITE } from '../consts';
 import swipejobs from '../assets/logos/swipejobs.png';
 import influence from '../assets/logos/influence.png';
-import { cover, getPosts } from '../lib/blogs';
+import helm from '../assets/projects/helm.webp';
+import { getPosts, iso, month } from '../lib/blogs';
 
-// Each project links to the real thing; `go` says where. `from`/`to` are the years it was worked on (first release to
-// last update, from the Chrome Web Store, npm and GitHub); `to` is null while it is still active. The stills are drawn in HTML below (DESIGN.md §5).
-// The tools newest first, then this site as the colophon.
-const work = [
+// The newest post leads with its drawing; the next three are a title and a date; /blogs has the rest.
+const all = await getPosts();
+const [lead, ...rest] = all.slice(0, 4);
+// Projects: a picture and what each one does, checked against its own README or spec. Helm's picture is a real
+// screenshot; Diver's and Orca's are drawn in HTML below. No `href` means not released yet. llms.txt mirrors the
+// released ones.
+const tools = [
+  {
+    id: 'helm',
+    name: 'Helm for YouTube',
+    meta: 'Chrome extension',
+    text: 'Takes the noise out of YouTube and adds what it lacks. No account, no tracking.',
+    points: [
+      'One queue shared by every tab, still there after a restart.',
+      'Hides Shorts and, in focus mode, the feed, recommendations and comments.',
+      'Skips sponsor reads and remembers a speed for each channel.',
+      'Channel groups, private notes on any video and a daily watch-time reminder.',
+    ],
+    go: 'Get it for Chrome',
+    href: 'https://chromewebstore.google.com/detail/helm-for-youtube/eddgjdpcpplgboddgibajnbncdepjdgg',
+  },
+  {
+    id: 'orca',
+    name: 'Orca',
+    meta: 'Mac app',
+    text: 'A menu bar timer that you and an AI agent can both run. You share one timer, so either of you can pause what the other started.',
+    points: [
+      'Start one with a click, or type a time and press Return.',
+      'An agent can start, pause, cancel or wait on it through six MCP tools.',
+      'A small floating countdown can stay above your other windows.',
+    ],
+  },
   {
     id: 'diver',
     name: 'Diver',
-    kind: 'Chrome extension',
-    from: 2023,
-    to: 2025,
-    summary: 'Outlines every element on a page in one click, so you can see the boxes, nesting and spacing of a layout you didn’t write.',
+    meta: 'Chrome extension',
+    text: 'Outlines every element on a page, so you can see the boxes, nesting and spacing of a layout you didn’t write.',
+    points: ['One click turns the outlines on, another turns them off.', 'Open source, under the MIT licence.'],
     go: 'Get it for Chrome',
     href: 'https://chrome.google.com/webstore/detail/diver/onfnfdmnccoaknhjinebmlncejnofhoc',
   },
-  {
-    id: 'tooltip',
-    name: 'css-only-tooltip',
-    kind: 'Library',
-    from: 2021,
-    to: 2023,
-    summary: 'A tooltip library with no JavaScript. Data attributes in, tooltip out, with light and dark themes and nothing to bundle.',
-    go: 'View on npm',
-    href: 'https://www.npmjs.com/package/css-only-tooltip',
-  },
-  {
-    id: 'yt',
-    name: 'YouTube Playlist Info',
-    kind: 'Web app',
-    from: 2020,
-    to: 2025,
-    summary: 'Paste a playlist link and see how long it really takes to watch, video by video, before you commit to it.',
-    go: 'Open the app',
-    href: 'https://youtube-playlist-info.netlify.app',
-  },
-  {
-    id: 'site',
-    name: 'rajiv.me',
-    kind: 'This site',
-    from: 2026,
-    to: null,
-    summary: 'Static pages, a drawing that draws itself and nothing running in the background once it has loaded. Every post is also served as Markdown, so AI tools can read it too.',
-    go: 'Read the source',
-    href: `${SITE.socials.github}/thoughtlessmind`,
-  },
-];
-// The four newest posts that have a cover drawing; /blogs has the rest. The four newest of all were four Material
-// UI answers, two of them without a drawing. A new post shows here once its cover is drawn.
-const all = await getPosts();
-const posts = all.filter((p) => cover(p.id)).slice(0, 4);
-// Now: one line on the problem, then the four parts of the answer, each in words a non-engineer can follow. The
-// posts on these topics, once written, carry the technical detail (DESIGN.md §5).
-const now = [
-  ['Tools, not paragraphs', 'I connect a model to a product’s real data and actions through a few narrow tools, so it acts instead of guessing and can recover when a step fails.'],
-  ['A budget for every call', 'The chat, extraction and matching features I ship each have a time limit, a cost limit and a fallback, so a person always gets an answer.'],
-  ['Tested before trusted', 'Every change to a prompt or a model runs against past failures first, so a mistake is caught by a test and not by a user.'],
-  ['Agents on the team', 'I work with coding agents every day under written rules: small changes, each one checked in a real browser before I call it done.'],
 ];
 // Experience: the day jobs, newest first, as a timeline. Real titles and dates only, and the one place an employer is
 // named (AGENTS.md). `from`/`to` are ISO months for <time>; `to` is empty while the job is current. The logos are
@@ -98,8 +84,6 @@ const jobs = [
     ],
   },
 ];
-const mark =
-  '<path d="M8.66 5 17.32 10v10l-8.66 5L0 20V10z" fill-opacity=".45"></path><path d="M17.32 10l8.66 5v10l-8.66 5-8.66-5V15z" fill-opacity=".65"></path><path d="M17.32 0l8.66 5v10l-8.66 5-8.66-5V5z" fill-opacity=".8"></path>';
 // Who this is, for search engines and agents (schema.org): a profile page about one Person, whose @id the posts
 // name as their author. The job title is the real one; no employer here. `knowsAbout` repeats the page's own claims.
 const person = {
@@ -139,48 +123,29 @@ const person = {
         <span class="st rise" style="--d:190">Software you don’t <br />have to think about.</span>
       </h1>
       <p class="intro rise" style="--d:300">
-        I build web and native apps, their backends and the infrastructure under them, and lately the language models
-        inside real products. Since {SITE.since} the aim hasn’t changed:
-        software that’s <span class="hl">fast to load, clear to use and boring to run</span>.
+        I’m a software engineer in New Delhi. I build{' '}
+        <span class="hl">web and native apps and the backends behind them</span>. Lately I put language models to work
+        inside real products.
       </p>
     </div>
     <div class="art"><Doodle /></div>
   </section>
 
-  <section class="sec now" id="now" aria-labelledby="now-h">
-    <div>
-      <h2 class="h2" id="now-h">How I work</h2>
-      <p class="note">Where most of my week goes.</p>
-    </div>
-    <div class="indent">
-      <p class="thesis">The model is rarely the hard part. Everything around it is.</p>
-      <ul class="parts">
-        {
-          now.map(([h, p]) => (
-            <li>
-              <h3>{h}</h3>
-              <p>{p}</p>
-            </li>
-          ))
-        }
-      </ul>
-      <p class="soon">
-        <span>Coming soon</span>Orca, a timer for the macOS menu bar that you and an AI agent can both run.
-      </p>
-    </div>
-  </section>
-
   <section class="sec" id="blogs" aria-labelledby="blogs-h">
-    <div class="head">
+    <div>
       <h2 class="h2" id="blogs-h">Blogs</h2>
       <p class="note">Notes on building for the web, and the problems I would rather solve once.</p>
     </div>
     <div class="list indent">
+      <PostCard post={lead} lead />
       <ul>
         {
-          posts.map((p) => (
+          rest.map((p) => (
             <li>
-              <PostCard post={p} wide />
+              <a class="row" href={`/blogs/${p.id}`}>
+                <span class="pn">{p.data.title}</span>
+                <time class="meta" datetime={iso(p.data.date)}>{month(p.data.date)}</time>
+              </a>
             </li>
           ))
         }
@@ -189,8 +154,77 @@ const person = {
     </div>
   </section>
 
+  <section class="sec" id="projects" aria-labelledby="projects-h">
+    <div>
+      <h2 class="h2" id="projects-h">Projects</h2>
+      <p class="note">Tools I built for my own problems.</p>
+    </div>
+    <ul class="list indent">
+      {
+        tools.map((t) => (
+          <li class="feat">
+            <div>
+              <h3 class="pn">{t.name}</h3>
+              <p class="kind">
+                {t.meta}
+                {!t.href && <span class="soon">Coming soon</span>}
+              </p>
+              <p class="cs">{t.text}</p>
+              <ul class="wk">
+                {t.points.map((x) => (
+                  <li>{x}</li>
+                ))}
+              </ul>
+              {t.href && (
+                <a
+                  class="go"
+                  href={t.href}
+                  rel="noopener"
+                  target="_blank"
+                  aria-label={`${t.go}: ${t.name} (opens in a new tab)`}
+                  data-umami-event="project"
+                  data-umami-event-name={t.name}
+                >
+                  {t.go}
+                </a>
+              )}
+            </div>
+            <div class:list={['shot', t.id]} aria-hidden="true">
+              {t.id === 'helm' && <img src={helm.src} alt="" width={helm.width} height={helm.height} loading="lazy" decoding="async" />}
+              {t.id === 'orca' && (
+                <span class="or">
+                  <span class="or-l">Write the draft</span>
+                  <span class="or-t">18:42</span>
+                  <span class="or-c">Ends at 4:30 PM</span>
+                  <span class="or-c">Started by an agent</span>
+                  <span class="or-b">
+                    <span>Pause</span>
+                    <span>Cancel</span>
+                  </span>
+                </span>
+              )}
+              {t.id === 'diver' && (
+                <span class="dv">
+                  <span class="dv-top">
+                    <span>rajiv.me</span>
+                    <span class="dv-nav">
+                      <span>About</span>
+                      <span>Blogs</span>
+                    </span>
+                  </span>
+                  <span class="dv-h">Software you don’t have to think about.</span>
+                  <span>I’m a software engineer.</span>
+                </span>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
   <section class="sec" id="experience" aria-labelledby="xp-h">
-    <div class="head">
+    <div>
       <h2 class="h2" id="xp-h">Experience</h2>
       <p class="note">The teams I’ve built with, newest first.</p>
     </div>
@@ -233,97 +267,13 @@ const person = {
       }
     </ol>
   </section>
-
-  <section class="sec" id="projects" aria-labelledby="projects-h">
-    <div class="head">
-      <h2 class="h2" id="projects-h">Projects</h2>
-      <p class="note">Tools I built for my own problems, then released.</p>
-    </div>
-    <ul class="list indent">
-      {
-        work.map((w) => (
-          <li>
-            <a
-              class="proj"
-              href={w.href}
-              rel="noopener"
-              target="_blank"
-              aria-label={`${w.name}: ${w.go} (opens in a new tab)`}
-              aria-describedby={`pj-${w.id}`}
-              data-umami-event="project"
-              data-umami-event-name={w.name}
-            >
-              <span class="pj">
-                <span class="pt">
-                  <span class="pn">{w.name}</span>
-                  <span class:list={['stat', { on: !w.to }]}>{w.to ? 'Finished' : 'Active'}</span>
-                  <span class="pm">
-                    {w.kind}, {w.to ? `${w.from} to ${w.to}` : `since ${w.from}`}
-                  </span>
-                </span>
-                <span class="cs" id={`pj-${w.id}`}>
-                  {w.summary}
-                </span>
-                <span class="go">{w.go}</span>
-              </span>
-              <span class="still" aria-hidden="true">
-                <span class="st-in">
-                  {w.id === 'tooltip' && (
-                    <>
-                      <span class="tt" data-tip="Saved">
-                        Save changes
-                      </span>
-                      <code class="tt-code">&lt;button data-tooltip="Saved"&gt;</code>
-                    </>
-                  )}
-                  {w.id === 'diver' && (
-                    <span class="dv">
-                      <span class="dv-top">
-                        <span>rajiv.me</span>
-                        <span class="dv-nav">
-                          <span>About</span>
-                          <span>Blogs</span>
-                        </span>
-                      </span>
-                      <span class="dv-h">Software you don’t have to think about.</span>
-                      <span>I’m a software engineer.</span>
-                    </span>
-                  )}
-                  {w.id === 'yt' && (
-                    <span class="yt">
-                      <span class="yt-total">11:42:37</span>
-                      <span class="yt-cap">Total watch time, 64 videos</span>
-                      <span class="yt-list">
-                        <span>Kepler’s laws of motion</span>
-                        <span>18:24</span>
-                        <span>Orbits and escape velocity</span>
-                        <span>21:10</span>
-                        <span>The Hohmann transfer</span>
-                        <span>16:52</span>
-                      </span>
-                    </span>
-                  )}
-                  {w.id === 'site' && <svg class="mk" viewBox="-2.01 0 30 30" fill="#ff5f1f" set:html={mark}></svg>}
-                </span>
-              </span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
 </BaseLayout>
 
 <script>
-  // Scroll spy for the header nav: the section crossing the middle of the screen is the active one. Now counts
-  // as About, Experience (under Blogs) as Blogs and the footer as Projects, so a jump to the end still lands there.
+  // Scroll spy for the header nav: the section crossing the middle of the screen is the active one. Experience and the
+  // footer have no nav link, so no link is lit there.
   const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-spy]')];
-  const foot = document.querySelector('footer');
-  const secs = [...['about', 'now', 'blogs', 'experience', 'projects'].map((id) => document.getElementById(id)), foot].filter(
-    (s): s is HTMLElement => !!s,
-  );
-  const spyOf = (el: Element) =>
-    el === foot ? 'projects' : el.id === 'now' ? 'about' : el.id === 'experience' ? 'blogs' : el.id;
+  const secs = [...document.querySelectorAll<HTMLElement>('#about, #blogs, #projects, #experience, footer')];
   const set = (id: string) =>
     links.forEach((a) => {
       if (a.dataset.spy === id) a.setAttribute('aria-current', 'true');
@@ -334,7 +284,7 @@ const person = {
   // the section actually in the middle, in case the scroll was cut short.
   let held = false;
   const spy = new IntersectionObserver(
-    (entries) => entries.forEach((e) => e.isIntersecting && !held && set(spyOf(e.target))),
+    (entries) => entries.forEach((e) => e.isIntersecting && !held && set(e.target.id)),
     { rootMargin: '-45% 0px -54% 0px' },
   );
   secs.forEach((s) => spy.observe(s));
@@ -354,7 +304,7 @@ const person = {
           const r = s.getBoundingClientRect();
           return r.top <= y && r.bottom > y;
         });
-        if (s) set(spyOf(s));
+        if (s) set(s.id);
       };
       addEventListener('scrollend', free, { once: true });
     }),
@@ -389,8 +339,7 @@ const person = {
     letter-spacing: -0.03em;
     color: var(--hi);
   }
-  /* One short paragraph in --lede (brighter than the doodle's lines beside it), the values phrase in --ink, then the
-     address. */
+  /* One short paragraph in --lede (brighter than the doodle's lines beside it), what he builds in --ink. */
   .intro {
     max-width: 28em;
     margin-top: 32px;
@@ -400,7 +349,7 @@ const person = {
     color: var(--lede);
     text-wrap: pretty;
   }
-  /* The values phrase reads as plain text until the pointer is on the paragraph. Then the orange flows through it
+  /* That phrase reads as plain text until the pointer is on the paragraph. Then the orange flows through it
      left to right, line after line (the gradient spans the phrase as one strip), and ebbs back on leave. */
   .hl {
     background: linear-gradient(90deg, var(--accent) 40%, var(--ink) 60%) 100% 0 / 250% 100% no-repeat;
@@ -431,10 +380,8 @@ const person = {
     padding-top: 120px;
   }
   /* Every section below the landing reads top to bottom: the h2 and its note at the margin, then the content 40px
-     under them on the text edge (`.indent`, global.css): every title, paragraph and logo in every section starts on
-     it, and nothing indents further (the Experience rail hangs in the gutter left of it, like a bullet). Rows that
-     carry a picture or dates put them in one right-hand column, `--media` wide, 48px from the text. Body text stops
-     at 36em (about 68 characters). */
+     under them on the text edge (`.indent`, global.css). Blogs opens with one large item (text and picture in
+     two equal columns), then one-line rows; every project is a large item. Body text stops at 36em (about 68 characters). */
   .sec > :last-child {
     margin-top: 40px;
   }
@@ -445,9 +392,8 @@ const person = {
   }
   /* Quiet reveals: each row fades up 12px as it scrolls in, tied to its own position (a CSS view timeline, no
      script), so rows stagger by themselves and a jump from the nav lands with them already shown. Experience entries
-     only fade, so the nodes stay on the still rail. Without view timelines, under reduced motion and in print the
-     rows are simply there. The timeline and range sit in their own :root rule (the minifier would fold them into the
-     shorthand, where animation-timeline is reset-only; DESIGN.md §4). */
+     only fade, so the nodes stay on the still rail. Without view timelines, under reduced motion and in print the rows are simply there. The timeline and range sit in their own
+     :root rule (the minifier would fold them into the shorthand, where animation-timeline is reset-only; DESIGN.md §4). */
   @keyframes row-in {
     from {
       opacity: 0;
@@ -462,56 +408,211 @@ const person = {
   @media screen and (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
       .list > ul > li,
-      ul.list > li,
+      .feat,
       .all {
         animation: row-in linear both;
       }
       .job {
         animation: fade-in linear both;
       }
-      :root :is(.list > ul > li, ul.list > li, .all, .job) {
+      :root :is(.list > ul > li, .feat, .all, .job) {
         animation-timeline: view();
         animation-range: entry 10% entry 60%;
       }
     }
   }
-  /* Now: the thesis, its four parts in two columns on hairlines, then what ships next. */
-  .thesis {
-    max-width: 22em;
-    font-size: var(--t-m);
-    font-weight: 400;
-    line-height: 1.3;
-    letter-spacing: -0.015em;
-    text-wrap: balance;
-  }
-  .parts {
+  /* A project: the text, then its picture in a frame the size of the lead post's cover. The link covers the whole
+     item, so the picture is clickable too. */
+  .feat {
+    position: relative;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 40px;
-    margin-top: 48px;
-  }
-  .parts li {
-    padding-top: 16px;
+    gap: 48px;
+    align-items: start;
+    padding-block: 24px 40px;
     border-top: 1px solid var(--line);
   }
-  h3 {
-    font-weight: 500;
-    letter-spacing: -0.01em;
+  .feat .pn {
+    font-size: var(--t-m);
   }
-  .parts p {
-    margin-top: 6px;
+  .kind {
+    margin-top: 4px;
+    font-size: var(--t-xs);
     color: var(--muted);
-    text-wrap: pretty;
   }
   .soon {
+    margin-left: 12px;
+    color: var(--accent);
+  }
+  .shot {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 1px solid var(--frame);
+    background: var(--panel);
+  }
+  /* Helm: its popup rises out of the bottom of the frame. */
+  .shot.helm {
+    place-items: start center;
+    padding: 32px 32px 0;
+  }
+  .shot img {
+    width: min(300px, 100%);
+    height: auto;
+    border-radius: 12px 12px 0 0;
+  }
+  /* Orca: its popover with a timer an agent started, set at its own sizes. */
+  .or {
+    display: grid;
+    gap: 4px;
+    width: 220px;
+    padding: 16px;
+    border: 1px solid var(--frame);
+    border-radius: 12px;
+    background: var(--bg);
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .or-l {
+    font-weight: 500;
+  }
+  .or-t {
+    font-size: 44px;
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+  .or-c {
+    color: var(--muted);
+  }
+  .or-b {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .or-b span {
+    padding: 3px 12px;
+    border: 1px solid var(--frame);
+    border-radius: 6px;
+  }
+  .or-b span:first-child {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--bg);
+  }
+  /* Diver: every element outlined. */
+  .dv {
+    display: grid;
+    gap: 7px;
+    width: 240px;
+    padding: 10px;
+    background: var(--bg);
+    font-size: 11px;
+    line-height: 1.3;
+  }
+  /* Diver: the outlines rest dim and turn full accent while the item is pointed at or its link is focused, which is what the
+     tool does. A colour change, so it stays under reduced motion. */
+  .dv,
+  .dv * {
+    outline: 1px solid color-mix(in oklab, var(--accent) 45%, transparent);
+    transition: outline-color 200ms var(--ease);
+  }
+  @media (hover: hover) {
+    .feat:hover :is(.dv, .dv *) {
+      outline-color: var(--accent);
+    }
+  }
+  .feat:has(.go:focus-visible) :is(.dv, .dv *) {
+    outline-color: var(--accent);
+  }
+  .dv-top {
+    display: flex;
+    justify-content: space-between;
+  }
+  .dv-nav {
+    display: flex;
+    gap: 6px;
+  }
+  .dv-h {
+    margin-top: 8px;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+  /* A one-line row: the title on the left, the date on the right. */
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+    padding-block: 18px;
+    border-top: 1px solid var(--line);
+  }
+  .row .pn {
+    font-size: var(--t-s);
+  }
+  .meta {
+    flex: none;
+    font-size: var(--t-xs);
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .pn {
+    display: block;
+    font-size: var(--t-sm);
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    text-wrap: pretty;
+    transition: color 200ms var(--ease);
+  }
+  .cs {
+    display: block;
     max-width: 36em;
-    margin-top: 32px;
     color: var(--muted);
     text-wrap: pretty;
   }
-  .soon span {
-    margin-right: 12px;
+  .feat .cs {
+    margin-top: 12px;
+  }
+  .go {
+    display: inline-block;
+    margin-top: 20px;
+    font-size: var(--t-xs);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+  }
+  .go::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  /* Every clickable item's title turns orange while the pointer is anywhere on the item, or it has keyboard focus, or
+     it is pressed (a colour on :active does not stick after a tap the way hover does). */
+  @media (hover: hover) {
+    a:hover > .pn,
+    .feat:has(.go:hover) .pn {
+      color: var(--accent);
+    }
+    .go:hover {
+      text-decoration-thickness: 2px;
+    }
+  }
+  a:is(:focus-visible, :active) > .pn,
+  .feat:has(.go:is(:focus-visible, :active)) .pn {
     color: var(--accent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .shot {
+      transition: transform 160ms var(--ease);
+    }
+    .feat:has(.go:active) .shot {
+      transform: scale(0.97);
+    }
   }
   /* Experience as a timeline that keeps the text edge: each entry is the job (logo tile, role and company, one line
      on the product, the work) on the edge, and its dates in the right-hand column where the covers and stills sit.
@@ -669,7 +770,7 @@ const person = {
     margin-top: 16px;
     color: var(--ink);
   }
-  /* The work list's markers hang into the gutter, so its text keeps the edge too. */
+  /* What he built, or what a project does. The markers hang into the gutter, so the text keeps the edge too. */
   .wk {
     max-width: 36em;
     margin-top: 12px;
@@ -716,7 +817,7 @@ const person = {
       margin-right: 4px;
     }
     .job .cs,
-    .wk {
+    .job .wk {
       margin-left: 58px;
     }
     .job .cs {
@@ -726,251 +827,23 @@ const person = {
       padding-left: 18px;
     }
   }
-  /* A project row: the text on the left and the larger share; the still on the right, capped so the copy has room. */
-  .proj {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) var(--media);
-    gap: 48px;
-    align-items: start;
-    padding-block: 24px;
-    border-top: 1px solid var(--line);
-  }
-  /* The name, then its status: Active with a filled accent dot (the timeline's current node, small), Finished with a
-     muted ring. */
-  .pt {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px 12px;
-  }
-  .stat {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: var(--t-xs);
-    color: var(--muted);
-  }
-  .stat::before {
-    content: "";
-    width: 7px;
-    height: 7px;
-    border: 1.5px solid currentColor;
-    border-radius: 50%;
-  }
-  .stat.on {
-    color: var(--ink);
-  }
-  .stat.on::before {
-    border: 0;
-    background: var(--accent);
-    box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 18%, transparent);
-  }
-  /* Kind and years ride on the title line after the status. */
-  .pm {
-    font-size: var(--t-xs);
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
-  }
-  .pn {
-    display: block;
-    font-size: var(--t-sm);
-    font-weight: 500;
-    line-height: 1.3;
-    letter-spacing: -0.01em;
-    transition: color 200ms var(--ease);
-  }
-  /* Every clickable item's title turns orange while the pointer is anywhere on the item, or it has keyboard focus. */
-  @media (hover: hover) {
-    .proj:hover .pn {
-      color: var(--accent);
-    }
-  }
-  .proj:focus-visible .pn {
-    color: var(--accent);
-  }
-  .cs {
-    display: block;
-    max-width: 36em;
-    margin-top: 8px;
-    color: var(--muted);
-    text-wrap: pretty;
-  }
-  .go {
-    display: inline-block;
-    margin-top: 16px;
-    font-size: var(--t-xs);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.22em;
-  }
-  @media (hover: hover) {
-    .proj:hover .go {
-      text-decoration-thickness: 2px;
-    }
-  }
-  /* Press: the still gives a little under the finger and the title takes the accent (a colour on :active does not
-     stick after a tap the way hover does). */
-  .proj:active .pn {
-    color: var(--accent);
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .still {
-      transition: transform 160ms var(--ease);
-    }
-    .proj:active .still {
-      transform: scale(0.97);
-    }
-  }
-  .still {
-    display: grid;
-    place-items: center;
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    border: 1px solid var(--frame);
-  }
 
-  /* Stills: each project drawn in HTML, a small illustration set at its own sizes and scaled to the still's width. */
-  .still {
-    container-type: inline-size;
-  }
-  .st-in {
-    display: grid;
-    justify-items: center;
-    scale: 1.35;
-    font-size: 14px;
-    line-height: 1.4;
-  }
-  @container (max-width: 420px) {
-    .st-in {
-      scale: 1;
+  /* Portrait tablet: the drawing is narrow here, so the landing is shorter than the screen, and the text keeps clear of
+     the drawing's outer stars. */
+  @media (min-width: 721px) and (max-width: 1000px) and (orientation: portrait) {
+    #about {
+      min-height: 720px;
+    }
+    .intro {
+      padding-right: 24px;
     }
   }
-  /* css-only-tooltip, built the way the library builds it: a data attribute and two pseudo-elements. */
-  .tt {
-    position: relative;
-    margin-top: 30px;
-    padding: 9px 14px;
-    border-radius: 6px;
-    background: var(--bg);
-    font-weight: 500;
-  }
-  .tt::after {
-    content: attr(data-tip);
-    position: absolute;
-    left: 50%;
-    bottom: calc(100% + 10px);
-    translate: -50% 0;
-    padding: 4px 9px;
-    border-radius: 5px;
-    background: var(--ink);
-    color: var(--bg);
-    font-size: 13px;
-    white-space: nowrap;
-  }
-  .tt::before {
-    content: '';
-    position: absolute;
-    left: 50%;
-    bottom: calc(100% + 5px);
-    translate: -50% 0;
-    border: 5px solid transparent;
-    border-bottom: 0;
-    border-top-color: var(--ink);
-  }
-  /* On hover the tip rises 4px, as if it had just been shown. */
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .tt::before,
-    .tt::after {
-      transition: translate 200ms var(--ease);
-    }
-    .proj:hover .tt::before,
-    .proj:hover .tt::after {
-      translate: -50% -4px;
-    }
-  }
-  .tt-code {
-    margin-top: 22px;
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--muted);
-  }
-  /* Diver: every element outlined. */
-  .dv {
-    display: grid;
-    gap: 7px;
-    width: 210px;
-    padding: 10px;
-    background: var(--bg);
-    font-size: 11px;
-    line-height: 1.3;
-  }
-  /* Diver: the outlines rest dim and turn full accent while the row is pointed at or focused, which is what the
-     tool does. A colour change, so it stays under reduced motion. */
-  .dv,
-  .dv * {
-    outline: 1px solid color-mix(in oklab, var(--accent) 45%, transparent);
-    transition: outline-color 200ms var(--ease);
-  }
-  @media (hover: hover) {
-    .proj:hover :is(.dv, .dv *) {
-      outline-color: var(--accent);
-    }
-  }
-  .proj:focus-visible :is(.dv, .dv *) {
-    outline-color: var(--accent);
-  }
-  .dv-top {
-    display: flex;
-    justify-content: space-between;
-  }
-  .dv-nav {
-    display: flex;
-    gap: 6px;
-  }
-  .dv-h {
-    margin-top: 8px;
-    font-size: 17px;
-    font-weight: 500;
-    line-height: 1.05;
-    letter-spacing: -0.03em;
-  }
-  /* YouTube Playlist Info: the total, then the videos that add up to it. */
-  .yt {
-    display: grid;
-    width: 210px;
-    font-size: 12px;
-  }
-  .yt-total {
-    font-size: 26px;
-    font-weight: 500;
-    line-height: 1.1;
-    letter-spacing: -0.03em;
-    font-variant-numeric: tabular-nums;
-  }
-  .yt-cap,
-  .yt-list > :nth-child(even) {
-    color: var(--muted);
-  }
-  .yt-list {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 5px 12px;
-    margin-top: 12px;
-    font-variant-numeric: tabular-nums;
-  }
-  .mk {
-    width: 72px;
-    height: 72px;
-    fill: var(--logo);
-  }
-
-  /* Phone: one column everywhere, stills above their text. */
+  /* Phone: one column everywhere. */
   @media (max-width: 720px) {
     /* The landing fills the first screen, as on desktop: a small doodle under the header (the telescope, the planet and
        the stars, the telescope moved up beside the planet), then the text, which leads; the two centred in the screen
-       together, How I work below the fold. The doodle is cropped to an 800 x 650 window of the drawing (from y 378),
-       drawn 72% of the column wide (at most 230px tall) in the middle of a full-width band, the pause at its right
-       end, 32px over the text. On a short screen (a phone with its browser bars) it gives way, down to 112px, so the
+       together, Blogs below the fold. The doodle is cropped to an 800 x 650 window of the drawing (from y 378),
+       drawn the full width of the column (at most 320px tall), the pause at its lower right, 32px over the text. On a short screen (a phone with its browser bars) it gives way, down to 112px, so the
        text keeps the first screen. */
     #about {
       display: flex;
@@ -988,14 +861,14 @@ const person = {
       width: auto;
       /* ponytail: 520px is about everything else on the first screen at 375 (header, text, gaps); a much taller intro
          would want it raised. */
-      height: clamp(112px, 100svh - 520px, min(72cqi * 650 / 800, 230px));
+      height: clamp(112px, 100svh - 520px, min(100cqi * 650 / 800, 320px));
       order: -1;
       margin-bottom: 32px;
       padding: 0;
       overflow: hidden;
     }
     #about :global(.doodle) {
-      --k: 1.7;
+      --k: 1.3;
       position: absolute;
       top: calc(-378 / 650 * 100%);
       left: 50%;
@@ -1003,7 +876,8 @@ const person = {
       height: calc(1331 / 650 * 100%);
       translate: calc(-400 / 851 * 100%) 0;
     }
-    #about :global(.doodle :is(.route, .moon, .pendulum, .rocket)) {
+    /* The first, second and fifth stars would sit on the telescope where it now stands. */
+    #about :global(.doodle :is(.route, .moon, .pendulum, .rocket, .star:nth-child(1), .star:nth-child(2), .star:nth-child(5))) {
       display: none;
     }
     /* The telescope a size up and the planet a size down, so neither outweighs the other at this scale; each keeps the
@@ -1012,13 +886,13 @@ const person = {
       transform-box: fill-box;
     }
     #about :global(.doodle .telescope) {
-      --k: calc(1.7 / 1.3);
+      --k: calc(1.3 / 1.3);
       transform-origin: 0 100%;
       translate: 30px -300px;
       scale: 1.3;
     }
     #about :global(.doodle .planet) {
-      --k: calc(1.7 / 0.72);
+      --k: calc(1.3 / 0.72);
       transform-origin: 50% 50%;
       translate: 60px 0;
       scale: 0.72;
@@ -1040,59 +914,18 @@ const person = {
     .sec {
       padding-top: 88px;
     }
-    #now {
+    #blogs {
       padding-top: 64px;
     }
-    /* Three posts on a phone; /blogs has the rest. */
-    #blogs li:nth-child(n + 4) {
-      display: none;
-    }
-    .parts {
+    .feat {
       grid-template-columns: minmax(0, 1fr);
-      gap: 28px;
-      margin-top: 36px;
+      gap: 24px;
     }
-    .soon {
-      margin-top: 28px;
+    .shot {
+      order: -1;
     }
-    /* A project row: the name, its status and, under them, the kind and years, beside a small still; the summary
-       and the link run the full width below. */
-    .proj {
-      grid-template-columns: minmax(0, 1fr) 96px;
-      grid-template-areas: "t c" "s s" "g g";
-      gap: 0 16px;
-      padding-block: 24px;
-    }
-    .pj {
-      display: contents;
-    }
-    .pt {
-      grid-area: t;
-      align-self: center;
-    }
-    .pm {
-      flex-basis: 100%;
-    }
-    .proj .cs {
-      grid-area: s;
-      margin-top: 14px;
-    }
-    .go {
-      grid-area: g;
-      justify-self: start;
-    }
-    /* One cell the size of the frame, so the drawing stays centred in it at any scale. */
-    .still {
-      grid-area: c;
-      grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-      aspect-ratio: 4 / 3;
-    }
-  }
-  /* The still as a thumbnail: the drawing shrinks to fit it whole. */
-  @container (max-width: 160px) {
-    .st-in {
-      width: max-content;
-      scale: 0.4;
+    .row {
+      padding-block: 16px;
     }
   }
 </style>

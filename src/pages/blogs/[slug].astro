@@ -229,8 +229,8 @@ const pageTitle = title.length > 46 ? title : `${title}, ${SITE.name}`;
   .post {
     padding-top: calc(var(--head-h) + 72px);
   }
-  /* The article keeps to one measure (44em, 20% wider than the old 37em), so title, dek, cover, code and prose share
-     a right edge. Under 1200px the rail is just Back and the meta, stacked over the title on the same measure. */
+  /* The article keeps to one measure (44em, 20% wider than the old 37em), so cover and code share a
+     right edge; the text inside stops at 36em (prose.css). Under 1200px the rail is just Back and the meta, stacked over the title on the same measure. */
   .body,
   .side {
     max-width: 44em;
@@ -405,7 +405,7 @@ const pageTitle = title.length > 46 ? title : `${title}, ${SITE.name}`;
     text-wrap: balance;
   }
   .dek {
-    max-width: 34em;
+    max-width: 30em;
     margin-top: 16px;
     font-size: var(--t-sm);
     line-height: 1.45;
@@ -437,9 +437,9 @@ const pageTitle = title.length > 46 ? title : `${title}, ${SITE.name}`;
     font-size: var(--t-xs);
     color: var(--muted);
   }
-  /* The sign-off: who wrote it and where to send corrections, muted under the prose and on its measure. */
+  /* The sign-off: who wrote it and where to send corrections, muted under the prose and on its text measure. */
   .by {
-    max-width: 44em;
+    max-width: 36em;
     margin-top: 40px;
     color: var(--muted);
     text-wrap: pretty;

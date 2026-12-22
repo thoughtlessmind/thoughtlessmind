@@ -43,7 +43,7 @@ after a build.
 ## Layout of src
 
 ```
-assets/          doodle.svg (the landing drawing), covers/<slug>.svg (post covers): line art traced to SVG; og/<slug>.png (a post's own link-preview card); sig.svg (the
+assets/          doodle.svg (the landing drawing), covers/<slug>.svg (post covers): line art traced to SVG; og/<slug>.png (a post's own link-preview card); projects/ (project screenshots); sig.svg (the
                  header's written name), logos/
 components/      Header (fixed, lifts on scroll, writes the name in), Footer (links, then the star field), ThemeToggle, PostCard,
                  Splash (canvas + styles for the splash screen), Doodle (draw-on, the planet,

@@ -1,6 +1,6 @@
 ---
 title: 'Using the MUI Link with the Next.js Link in the App Router'
-description: "Pass next/link to the MUI Link's component prop. In a Next.js 16 Server Component, re-export next/link from a 'use client' file before passing it."
+description: "Pass next/link to the MUI Link's component prop. Server Components need one extra file."
 date: 2026-10-07
 code: 'component={Link}'
 ---

@@ -1,6 +1,6 @@
 ---
 title: 'Why your MUI Divider is not showing in a flex container'
-description: 'An MUI Divider inside a flex container can collapse to 0px. Why align-items causes it, and how the flexItem prop brings it back in MUI v9.'
+description: "An MUI Divider in a flex container can collapse to 0px. The flexItem prop brings it back."
 date: 2026-10-07
 code: '<Divider flexItem />'
 ---

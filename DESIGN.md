@@ -7,8 +7,8 @@ kinds of page: the home page, the blogs list and a post. Product truth (who it i
 ## §1 Type
 
 - **Geist** (`--sans`) does every visible word. Weights 400 and 500. Sentence case, no emoji, no em or en dashes.
-- **Geist Mono** (`--mono`) only for code: the posts' code tokens (cards, the blogs list), code in posts, the
-  tooltip still's markup and the splash screen's digits. No mono labels, no small uppercase labels.
+- **Geist Mono** (`--mono`) only for code: the posts' code tokens (cards, the blogs list), code in posts and
+  the splash screen's digits. No mono labels, no small uppercase labels.
 - Eight steps, tokens on `:root`, each from its phone size at 375 to its full size at 1440, in rem so browser zoom
   scales them. Titles lead by weight and colour, not size (60 / 44 / 30 / 24 / 20 / 17 / 14). Geist has no optical
   size axis, so the tracking tightens by hand as the size grows. (Until 14 Nov the steps ran 72 / 34 / 28 / 22 / 17 /
@@ -19,13 +19,13 @@ kinds of page: the home page, the blogs list and a post. Product truth (who it i
 | `--t-display` | `clamp(2.25rem, 1.72rem + 2.25vw, 3.75rem)`, 36 to 60 | the home headline, the 404's (400, leading 1.02, -0.03em) |
 | `--t-xl`      | `clamp(2rem, 1.74rem + 1.13vw, 2.75rem)`, 32 to 44 | the blogs h1, a post's title (500, leading 1.08, -0.025em) |
 | `--t-l`       | `clamp(1.5rem, 1.37rem + 0.56vw, 1.875rem)`, 24 to 30 | section h2s (500, leading 1.15, -0.02em)   |
-| `--t-m`       | `clamp(1.25rem, 1.16rem + 0.38vw, 1.5rem)`, 20 to 24 | the thesis (400), h2 in posts (500)        |
+| `--t-m`       | `clamp(1.25rem, 1.16rem + 0.38vw, 1.5rem)`, 20 to 24 | the home page's large items, h2 in posts |
 | `--t-sm`      | `clamp(1.125rem, 1.08rem + 0.19vw, 1.25rem)`, 18 to 20 | the name over the headline, the landing paragraph, list, role and project titles (500, leading 1.3, -0.01em), a post's dek |
 | `--t-s`       | `1.0625rem`, 17                            | body (line-height 1.5; 1.7 in posts), the blogs dek, "Read all" (500) |
 | `--t-xs`      | `0.875rem`, 14                             | nav, meta, dates, contents, footer               |
 | `--t-code`    | `0.8125rem`, 13                            | the posts' code tokens                           |
 
-  Code in posts is 14px/1.6. The project stills are small illustrations with their own sizes inside, not text steps. The header's
+  Code in posts is 14px/1.6. The header's
   written name is Caveat 600 at 27px, outlined to an SVG once (no font loads for it). Each family loads its Latin face only
   (every character on the site is in it); Geist is preloaded, and until it arrives the text sets in Arial sized to Geist's
   metrics (`Geist Fallback`), so the swap shifts nothing.
@@ -48,7 +48,7 @@ rule is hand-written); `@theme inline` maps `--sans` and `--mono` into preflight
 | `--lede`   | `--ink` 80% into `--bg` | `--ink` 80% into `--bg` | the landing intro: a clear step above `--draw` beside it, below the values phrase in `--ink` (`--ink` under `prefers-contrast: more`) |
 | `--spot`   | `--logo`                | `--logo`              | the drawings' filled bits: the doodles' hexagon and spark, cover accents (decorative) |
 | `--accent` | `#ff5f1f`               | `#b23c0a`             | text orange, focus ring, the nav underline, active dots, reading line, the timeline's current node |
-| `--frame`  | `--ink` at 16%          | `--ink` at 16%        | the 1px border round post covers and project stills (no fill) |
+| `--frame`  | `--ink` at 16%          | `--ink` at 16%        | the 1px border round post covers (no fill) and the project screenshot |
 | `--tile`   | `#f3f2ee`               | `#ffffff`             | Experience's logo tiles, light in both themes so a black mark reads on dark |
 | `--tile-edge` | `transparent`        | `--line`              | the tile's 1px border, so a white tile still reads on the light page |
 | `--raised` | `--panel`               | `#f6f7f9`             | the Say hi popover, a raised layer (text orange 6.1:1 / 5.5:1 on it) |
@@ -136,7 +136,7 @@ worst token is 4.9:1 on the light panel and 6.0:1 on the dark one.
   contents, Copy and Markdown links, and the title of every clickable item (post rows, project rows, the /blogs
   list, "Read all 12 posts"). Nothing fades. Hover rules sit under `@media (hover: hover)`, so a tap on a touch
   screen never leaves anything orange; `:focus-visible` gets the same colour. Press (`:active`, so it works on touch
-  too and never sticks): a post or project row's title takes `--accent` and its cover or still gives to 0.97 over
+  too and never sticks): a post or project row's title takes `--accent` and its cover or screenshot gives to 0.97 over
   160 ms (the colour only under reduced motion); "Read all" turns `--accent`. Every other link and control (nav, text
   links, the post page's Back, contents, Copy and Markdown, the popover's rows) turns `--accent` on press, and the
   Say hi pill and Copy chip give to 0.96 and the theme switch to 0.9 over 100 ms (colour only under reduced motion).
@@ -147,7 +147,7 @@ worst token is 4.9:1 on the light panel and 6.0:1 on the dark one.
   orange laid 30% into the dark page, 26% into the light one), a gentle highlight rather than a flip to the other theme, and it fades in and out (§4, Selection); the caret is `--accent`, the scrollbar is
   half-`--muted` on transparent at its default width, and every `time` uses tabular numbers.
 - Hairlines between label rows (the landing facts, Lately), between blogs list rows and years, and under the lifted
-  header. No boxes or gradients; the lifted header is the only shadow. Code sits on `--panel`; project stills and post
+  header. No boxes or gradients; the lifted header is the only shadow. Code and the project screenshot sit on `--panel`; post
   covers have no fill, only a 1px `--frame` border (the text colour at 16%).
 
 ## §4 Motion
@@ -193,8 +193,8 @@ lights up or a cursor is stirring it, stopping once every dot is back in place.
   `html.lifted` and `--lift` transitions over 300 ms. Under reduced motion the surface still forms but the bar keeps
   its resting height. The reading line on post pages runs on the same timeline (`progress`, scale 0 to 1).
 - **Scroll spy**: on the home page the section crossing the middle of the screen (`rootMargin: -45% 0px -54% 0px`)
-  lights its header link: the landing and Now are About, Blogs and Experience (which follows it) are Blogs, Projects and the
-  footer are Projects, so the header never jumps back to About mid-page.
+  lights its header link: the landing is About. Experience and the footer
+  have no link, so nothing is lit there.
   On a post, the contents' active heading is the last one above 30% of the viewport (root margin
   `100000px 0px -70% 0px`, so a jump of any length still flips it). In-page links scroll smoothly
   (`html { scroll-behavior: smooth }`, instant under reduced motion).
@@ -257,11 +257,9 @@ lights up or a cursor is stirring it, stopping once every dot is back in place.
   Under reduced motion the dots never move: the field is drawn at once and the well is a still glow under the
   cursor. The colours are read from CSS and redrawn when the theme changes.
 - **Hover**: links thicken their underline, titles turn `--accent` (§3), post covers scale to 1.03 (800 ms, hover
-  devices only, not under reduced motion). On the project stills the css-only tooltip's tip rises 4px (200 ms) and
-  Diver's outlines go from the accent at 45% to full (200 ms, a colour, so it stays under reduced motion and on
-  keyboard focus). Press is in §3.
-- **Row reveal** (home page, and a post's More blogs): every post row, "Read all", project row and Experience entry
-  fades in as it scrolls in, on its own CSS view timeline (`animation-range: entry 10% entry 60%`, linear, fill both): rows rise 12px,
+  devices only, not under reduced motion). Press is in §3.
+- **Row reveal** (home page, and a post's More blogs): every row, project, "Read all" and Experience entry
+  fades in as it scrolls in, on its own CSS view timeline (`animation-range: entry 10% entry 60%`, linear, fill both): all rise 12px,
   Experience entries only fade so the nodes stay on the rail. No script; a nav jump lands with rows already shown.
   Only under `screen`, `prefers-reduced-motion: no-preference` and `@supports (animation-timeline: view())`; anywhere
   else the rows are simply there. The timeline sits in its own `:root` rule (see Header lift).
@@ -306,8 +304,8 @@ the landing.
 
 ## §5 Home page (`pages/index.astro`)
 
-Quiet: about him in one paragraph, what he works on now, what he wrote, where he has worked, the things he made. One
-drawing that draws itself (on a phone a mini version: the landing fills the first screen, `min-height: 100svh`, a small doodle under the header, then the text 32px under it, the two centred in the screen together; the doodle is only the telescope (scaled 1.3, moved up beside the planet), the planet (scaled 0.72) and the stars, each part keeping the drawing's line weight, cropped to an 800 x 650 window of the drawing from y 378 and drawn 72% of the column wide (at most 230px tall) in a full-width band with the pause at its right end; on a short screen (a phone with its browser bars) the band gives way down to 112px (`100svh - 520px`) so the text keeps the first screen down to the intro's last line; the route, moon, pendulum and rocket are hidden by their group classes; How I work below the fold), the header for getting around. The AI depth is shown, never titled: no
+Quiet: about him in one paragraph, what he wrote, the things he made, where he has worked. One
+drawing that draws itself (on a phone a mini version: the landing fills the first screen, `min-height: 100svh`, a small doodle under the header, then the text 32px under it, the two centred in the screen together; the doodle is only the telescope (scaled 1.3, moved up beside the planet), the planet (scaled 0.72) and the stars, each part keeping the drawing's line weight, cropped to an 800 x 650 window of the drawing from y 378 and drawn the full width of the column (at most 320px tall) with the pause at its lower right; on a short screen (a phone with its browser bars) the band gives way down to 112px (`100svh - 520px`) so the text keeps the first screen down to the intro's last line; the route, moon, pendulum, rocket and the three stars that would sit on the telescope are hidden; Blogs below the fold; on a portrait tablet, 721 to 1000px, the landing is 720px tall), the header for getting around. The AI depth is shown, never titled: no
 "AI engineer" anywhere. Copy is written the way the best engineers' own sites are (Lee Robinson, Mitchell Hashimoto,
 Hamel Husain): who and where, what now, one line of values, one human line. No labels, no adjectives about himself.
 Sections, in order:
@@ -316,9 +314,8 @@ Sections, in order:
    `min(760px, 52vw)`: the name (`--t-sm`, `--accent`), then 20px under it the h1 "Software you don’t / have to think
    about." (`--t-display`, weight 400, leading 1.02, `--hi`, two authored lines): big and quiet, a step
    lighter than the rest of the display type. Under it one short paragraph (`--t-sm`, leading 1.55,
-   `--lede`, max 28em, 32px down): "I build web and native apps, their backends and the
-   infrastructure under them, and lately the language models inside real products. Since 2020 the aim hasn’t changed:
-   software that’s fast to load, clear to use and boring to run." The values phrase (`.hl`) reads in `--ink` until the pointer is on the
+   `--lede`, max 28em, 32px down): "I’m a software engineer in New Delhi. I build web and native
+   apps and the backends behind them. Lately I put language models to work inside real products." What he builds (`.hl`) reads in `--ink` until the pointer is on the
    paragraph; then `--accent` flows through it left to right, line after line, and ebbs back on leave. It is text
    clipped to a `--accent` to `--ink` gradient (soft 40% to 60% edge, 250% wide, one strip across the line break)
    whose position slides 100% to 0 over 1100ms `--ease`. Reduced motion: the colour switches at once. Touch shows
@@ -331,102 +328,54 @@ Sections, in order:
    404 keeps its 208px band): the landing starts `--head-h` + 32px down, so the page opens on the name and headline,
    balanced over three lines (no forced break). The hidden doodle does no work: its observer never sees it, so the
    planet's loop never starts and its CSS loops don't run.
-2. **How I work** (`#now`, counted as About by the scroll spy): the h2 "How I work" (it read as a status, not as
-   what he does) with its note under it ("Where most of my week goes."), then, in the content block (below), the thesis (`--t-m`, 400 in `--ink`, leading 1.3,
-   max 22em, balanced, so it reads as a statement and not as a second heading): "The model is rarely the hard part. Everything around it is." Under it its four parts in two
-   columns (one on a phone), each a 500 title and a muted sentence on a `--line` hairline. Each sentence is in the
-   first person and in words a founder or recruiter can follow, the outcome last; the posts on these
-   topics, once written, carry the technical terms (no MCP, evals, hooks or diffs here). Tools, not paragraphs (a few narrow tools over a product's
-   real data and actions); A budget for every call (a time limit, a cost limit and a fallback on every feature);
-   Tested before trusted (every prompt or model change runs against past failures); Agents on the team (coding agents
-   under written rules). Last, a muted line led by "Coming soon" in `--accent`: Orca, a timer for the macOS menu bar
-   that you and an AI agent can both run (no link until it ships). On a phone it starts 64px under the landing, not 88px. The Coming soon line sits 32px under the parts (28px on a
-   phone), at most 36em.
-3. **Blogs** (`#blogs`), 4. **Experience** (`#experience`) and 5. **Projects** (`#projects`), like How I work, read
-   top to bottom, no columns: the h2 and its note (muted, max 36em, under it) at the left margin, then the section's
-   content 40px under them (24px on a phone), indented `clamp(0px, 7.8vw, 112px)` (112px at 1440, none on a phone)
-   and at most 1040px wide. **One alignment system**: that indent is the only text edge below the landing. Every
-   title, paragraph, logo tile and list line in every section starts on it (x = 160 at 1440); nothing indents
-   further, and the only things left of it are the Experience rail and the work list's markers, hanging in the
-   gutter. Rows with a picture or dates put it in one right-hand column, `--media` (240px) wide and 48px from the
-   text, so covers, stills and job dates all start on the same line (x = 960). Body text stops at 36em (about 68
-   characters) everywhere. Nothing is sticky. (Until 13 Nov the head sat in a sticky
-   first column on `--cols` with the content from the axis; it read as two pages side by side.)
-   - Blogs: the note "Notes on building for the web, and the problems I would rather solve once." (the same
-     line as the /blogs dek; "putting models to work" comes back into both when those posts are published), then the
-     four newest posts that have a cover drawing as `PostCard` rows (so the list is a mix and every row carries a
-     doodle; a new post joins it once its cover is drawn), their covers in the `--media` column at 2:1 (240 x 120,
-     so a row is about as tall as its text, from 721px up; /blogs uses the same row), then a row of its own between hairlines: "Read all 6
-     posts" (`--t-s`, 500, the live count, a step under the post titles so it does not read as another post; a phone shows three posts, then this row)
-     with a `--accent` arrow at the far end that slides 6px on hover (reduced motion: it stays); the label turns
-     `--accent` too.
-   - Experience (counted as Blogs by the scroll spy): the note "The teams I’ve built with, newest first." A
-     timeline (`ol.tl`) that keeps the text edge: each entry is a grid of the job on the edge and its dates in the
-     `--media` column (`--t-xs`, top-aligned; the start month in `--ink` on its own line, then "to now" or "to Jul
-     2021" in `--muted`, each month a `<time>`). The job: a 44px `--tile` (radius 11px, `--tile-edge` border) holding
-     the logo (`src/assets/logos/`, imported and hashed, a plain `<img>`), beside it the role as the h3 (`--t-sm`,
-     500) and the company muted under it, then one line on the product and his part in it in `--ink` (16px down),
-     then a short list of what he built there and the problem it solved (`ul.wk`, 12px down: muted, lines 6px apart,
-     disc markers in `--accent` hanging outside the edge; left out while a job has no lines). Both at most 36em. The rail hangs in the gutter 35px left
-     of the edge, one stroke of colour from now into the past: a 2px line from the current job's node to the oldest's,
-     a gradient from `--accent` to an ember (`--accent` at 58% over `--bg`, so it stays orange in both themes: a deep
-     ember on dark, a peach on light), ending at the last node. Each job carries its place on it (`--t0` at its node,
-     `--t1` at the next, 0 to 1 down the list, set in the template), so its segment (`.job:not(:last-child)::before`)
-     runs from one colour to the next and the segments join into one gradient however many jobs there are. Each node
-     is a 12px dot centred on the logo tile, filled with the rail's colour where it sits, with a halo of the same
-     colour (5px at 20% for the current job, 3px at 16% for a past one); "to now" is `--accent`, so the current job
-     reads as live. The current job's dot also breathes: while the job is on screen
-     (an IntersectionObserver at 30% sets `.live` and takes it off once the job leaves, so off screen nothing runs) a
-     soft ring of its colour swells out of the dot and fades (`::after`, opacity 0.4 to 0 and scale 1 to 2.8 over the
-     first 70% of 3000 ms `--ease`, then a rest), on a loop. A past job never pulses, so the pulse says "still here".
-     The drawing's pause button stops it too (it sets `html.held`), which is how it meets WCAG 2.2.2. Only transform
-     and opacity move; under reduced motion there is the still halo only, and on a phone, where the tiles are the nodes, there is no
-     dot to pulse. The line draws itself down from each node as it scrolls in (`scale` 1 0 to 1 1 from the top, on
-     the job's named view timeline `--job`, `entry 40%` to `cover 55%`; a pseudo-element can't be a view timeline's
-     subject); under reduced motion or without view timelines it is simply there. (Until 14 Nov it was one line down
-     the whole list, accent fading into `--line` and out at the bottom, with a `--bg` ring for past jobs: the fades
-     said nothing and it read unfinished.) Entries sit
-     48px apart. The `work` lines are empty until he writes them (no placeholder text on the page). The one place an employer is named: Senior Frontend Engineer at swipejobs (Aug 2021 to now),
-     Frontend Engineer at Influence (Jan 2020 to Jul 2021). Real titles and dates only, no stats. The dates sit under the company in the markup (read in that order); from 721px they are lifted
-     into the right-hand column. At 720px and under there is no gutter, so the logo tiles are the nodes: role, company
-     and the dates (one line) stack beside each tile, the rail runs from 10px under one tile to 10px over the next
-     (centred on the tile, 21px in), and the line on the product and the work list keep the tile's 58px indent (the
-     work list's markers move inside, 18px), so the column reads as a timeline. Entries sit 36px apart.
-   - Every clickable item (post rows, project rows, the /blogs list) turns its title `--accent` while the pointer
-     is anywhere on the item, cover and still included, or the item has keyboard focus (§3 Hover). Nothing else in
-     the row changes colour.
-   - Projects: the note "Tools I built for my own problems, then released." The tools newest first (Diver,
-     css-only-tooltip, YouTube Playlist Info), then this site as the colophon. One row per project on a `--line`
-     hairline (24px padding, about 200px tall at 1440), each a link to the real thing, split
-     text first (the rest of the row) and the still second in the `--media` column, 48px away: the text (one title
-     line of the name in `--t-sm`, its status, then "Kind, 2023 to 2025" in `--muted` `--t-xs` (the years it was
-     worked on, first release to last update, from the Chrome Web Store, npm and GitHub; "since 2026" while
-     active), wrapping as a group; a muted two-sentence summary (max 36em), then where the link goes, underlined: View on npm, Get it for Chrome, Open the app, Read
-     the source) and a 16:10 still with a `--frame` border and no fill drawn in HTML (the CSS-only tooltip with its attribute, the Diver outline on a mini copy
-     of this page, the playlist total, the mark; at 240px they show at their own size, scaled 1.35 only when wider
-     than 420px). On a phone the still is a 96px 4:3
-     thumbnail beside the title block (16px gap; the drawing at 0.4, its natural width, centred), the kind and years
-     drop to their own line under the name and status, and the summary and link run the full width under them. The status is `--t-xs` after a 7px dot: "Active" in `--ink` with a filled
-     `--accent` dot and a soft halo (the Experience rail's current node, small), "Finished" in `--muted` with a ring. Each link opens a new tab and says so: its accessible name is "name: where
-     it goes (opens in a new tab)", described by the summary.
+2. **Blogs** (`#blogs`), 3. **Projects** (`#projects`) and 4. **Experience** (`#experience`, not in the header nav)
+   read top to bottom, no columns: the h2 and its note (muted, max 36em, under it) at the left margin, then the
+   section's content 40px under them (24px on a phone), indented `clamp(0px, 7.8vw, 112px)` (112px at 1440, none on a
+   phone) and at most 1040px wide. **One alignment system**: that indent is the only text edge below the landing.
+   One large-item shape (24px padding on a `--line` hairline; text and picture in two equal columns, 48px apart; title
+   in `--t-m`; on a phone the picture sits over the text) carries the lead post and every project. The other posts are
+   one-line rows (`.row`, 18px padding on a hairline: the title in `--t-s` 500, a `--t-xs` muted date on the right). Body text
+   stops at 36em. Nothing is sticky. ("How I work", four cards on working with models, was removed on 22 Dec: abstract
+   claims with no proof. That work shows through posts.)
+   - Blogs: the note "Notes on building for the web, and the problems I would rather solve once." (the same line as the
+     /blogs dek), then the newest post as `PostCard lead` (its cover at 16:10), the next three as rows (title, month),
+     then "Read all 7 posts" (`.all`, `--t-s`, 500, the live count) between hairlines, with a `--accent` arrow at the
+     far end that slides 6px on hover (reduced motion: it stays).
+   - Projects: the note "Tools I built for my own problems." Three large items: Helm for YouTube, Orca, Diver. Each has
+     the name, its kind (`--t-xs`, muted; Orca adds "Coming soon" in `--accent` and has no link until it ships), a
+     sentence, two to four points with `--accent` markers, and "Get it for Chrome" underlined, whose hit area is the
+     whole item. The picture is a 16:10 `--panel` frame with a `--frame` border: Helm's toolbar popup rising out of
+     the bottom (`assets/projects/helm.webp`, cropped from its store screenshot, at most 300px wide), Orca's popover
+     and Diver's outlined page drawn in HTML. Claims come from each project's README or spec. `llms.txt` lists the
+     released ones. No "Finished" labels or years: they made working tools read as abandoned.
+   - Experience: the note "The teams I’ve built with, newest first." A timeline: per job a 44px `--tile` (radius 11px)
+     with the logo, the role (h3) and company, one line on the product in `--ink`, then the work as a muted list with
+     `--accent` markers; the dates in the `--media` column on the right. A 2px rail hangs in the gutter 35px left of the
+     edge, `--accent` at the current job cooling to `--ember` at the oldest, drawn down on scroll; each job has a 12px
+     dot on it, and the current one pulses every 3 s while on screen. On a phone the tiles are the nodes, the dates sit
+     under the company and the text is indented 58px. The one place an employer is named: Senior Frontend Engineer at
+     swipejobs (Aug 2021 to now), Frontend Engineer at Influence (Jan 2020 to Jul 2021). Real titles and dates only.
+   - Every clickable item turns its title `--accent` while the pointer is anywhere on it, or it has keyboard focus (§3
+     Hover). Nothing else in it changes colour.
 
 Sections sit 120px apart (88px on a phone). The footer is the layout's (§3).
 
-**Post row** (`components/PostCard.astro`, on the home page, /blogs and "More blogs"; the home page and More blogs
-pass `wide`, which from 721px puts the cover in the `--media` column at 2:1, 48px from the text): on a `--line` hairline with 24px padding, the text on the left (the title in `--t-sm`, the muted summary,
+**Post row** (`components/PostCard.astro`, on /blogs and "More blogs"; both pass `wide`, which from 721px puts the cover
+in the `--media` column (240px) at 2:1, 48px from the text; the home page's first post passes `lead`, above): on a `--line` hairline with 24px padding, the text on the left (the title in `--t-sm`, the muted summary,
 max 36em, then "Oct 2026 · 4 min read" in `--muted` 14px under it) and, 32px away, a 16:10 cover with a `--frame`
 border and no fill, `clamp(112px, 9vw, 136px)`
 wide: the post's line doodle, traced to SVG in `src/assets/covers/<slug>.svg`, `--draw` on `currentColor`, orange in
 `--spot`, scaled 1.25 so the drawing (at most 70% of its frame) keeps only a thin margin; a post with no cover yet
 shows its line of code there, in mono, sized to its frame (`clamp(9px, 7.4cqi, --t-code)`) and broken only between
-tokens, so the `code` line in its frontmatter stays short (about 20 characters). On a phone the row is text only (home, /blogs and More blogs): no cover, the title, the summary held to two lines
-(`line-clamp`), then the date, all at the full width, 20px padding.
+tokens, so the `code` line in its frontmatter stays short (about 20 characters). On a phone the row is text only (the `lead` post keeps
+its cover): the title, the summary, then the date, at the full width, 20px padding. The summary is never cut off, so
+keep a post's `description` to about 90 characters.
 
 ## §6 Blogs list (`pages/blogs/index.astro`)
 
 Laid out like the home page's Blogs (§5), top to bottom with no columns: the h1 "Blogs" (`--t-xl`) at the left margin,
 the dek "Notes on building for the web, and the problems I would rather solve once." (`--t-s`, `--muted`, max 36em,
-16px down) and a count ("6 posts since 2021", `--t-xs`, 12px down). Then, 56px under them (40px on a phone), the posts
+16px down) and a count ("7 posts since 2021", `--t-xs`, 12px down). Then, 56px under them (40px on a phone), the posts
 by year, newest first, on the home page's text edge (indented `clamp(0px, 7.8vw, 112px)`, at most 1040px wide): the year
 (`--t-xs`, `--muted`) on a hairline, then each post as the home page's wide row (`PostCard wide`): title, summary, "Mon
 YYYY · N min read" under it and the cover in the `--media` column at 2:1 (or its line of code when it has none), the
@@ -446,12 +395,12 @@ minmax(0, 1fr)`, gap 64px, so the article is centred (it gives up its centre nea
   active one `--ink` with the `--accent` dot); then two controls with 16px Phosphor icons: "Copy as Markdown"
   (fetches the post's `.md` into the clipboard; the icon becomes an `--accent` tick and the label "Copied" for 2 s,
   read out by a `role="status"` span beside the button) and "View as Markdown".
-- **Article**, 44em (20% wider than the old 37em): the title (`--t-xl`), the description as a dek (`--t-sm`, `--muted`), the
-  cover (16:10 `--panel`, posts without one have none), then the prose, 17px/1.7, text, code, tables and images all on
-  the 44em measure (about 90 characters a line). h2 at `--t-m` (a step over the dek and the list titles), inline code on
+- **Article**, 44em: the title (`--t-xl`), the description as a dek (`--t-sm`, `--muted`, max 30em), the cover (16:10
+  `--panel`, posts without one have none), then the prose, 17px/1.7. Text and headings stop at 36em (about 70
+  characters a line); code, tables, images and the cover keep the full 44em. h2 at `--t-m` (a step over the dek and the list titles), inline code on
   `--panel`, code blocks on `--panel` with no radius, blockquotes with a 1px `--line` rule, tables and rules in
   hairlines. A post first published elsewhere ends with "First published on <host>." Every post then signs off
-  (`.by`, muted, max 44em, links in `--ink`), for the reader who came from a search and has not seen the home page:
+  (`.by`, muted, max 36em, links in `--ink`), for the reader who came from a search and has not seen the home page:
   "Written by Rajiv Kumar, a software engineer in New Delhi. If something here is wrong or unclear, write to me at
   hello@rajiv.me."
 - **More blogs**, 120px under the article (88px on a phone), laid out exactly as the home page's Blogs (§5): the h2

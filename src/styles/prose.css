@@ -12,7 +12,11 @@
 .prose > :first-child {
   margin-top: 0;
 }
-/* Text, code, tables and images all use the article's 44em measure (about 90 characters a line in Geist). */
+/* Text stops at 36em (about 70 characters a line in Geist); code, tables and images use the article's full 44em.
+   Counted in the body size, so headings end on the same line. */
+.prose > :is(p, ul, ol, h2, h3, blockquote) {
+  max-width: calc(36 * var(--t-s));
+}
 
 .prose h2 {
   margin: 2.2em 0 0.6em;

@@ -1,6 +1,6 @@
 ---
 title: 'MUI theme shadows, gradient text and scrollable tabs'
-description: 'Three MUI answers, updated for v9: pad theme.shadows to 25 entries, write WebkitBackgroundClip with a capital W, add variant="scrollable" to Tabs.'
+description: "Three MUI answers for v9: 25 theme shadows, gradient text that renders and tabs that scroll."
 date: 2026-10-07
 code: 'WebkitBackgroundClip'
 ---
