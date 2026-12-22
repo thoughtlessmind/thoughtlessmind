@@ -474,7 +474,7 @@ Every post is also served as Markdown at `/blogs/<slug>.md` (`[slug].md.ts`: tit
 `/llms.txt` (llmstxt.org format) lists the posts' Markdown, the projects and where to find him. The footer links
 `llms.txt` and the head carries `<link rel="alternate" type="text/plain" href="/llms.txt">`.
 
-- **Link preview**: one card for every page, `public/og-card.png` (1200x630), with `twitter:card`
+- **Link preview**: one card for every page but the posts with their own, `public/og-card.png` (1200x630), with `twitter:card`
   `summary_large_image`: the mark inside a line-drawn rocket's dashed orbit, "Rajiv Kumar" (Geist 600, 80px, `--ink`)
   and "rajiv.me" (`--muted`), stacked on the dark `--bg`. Everything sits in the centre 630px square, because WhatsApp,
   Telegram and chat apps often show a square centre crop about 96px wide; a page-like card (text left, art right)
@@ -482,6 +482,9 @@ Every post is also served as Markdown at `/blogs/<slug>.md` (`[slug].md.ts`: tit
   is Codex art (the `style.txt` recipe, thicker), recoloured with `process.mjs art`; the card is
   `docs/v4-research/art/og/og.html` screenshotted at 1200x630 by headless Chrome. Give a new card a new filename:
   previews cache by URL.
+  A post can have its own: `src/assets/og/<slug>.png` is picked up by name (`card()` in `lib/blogs.ts`) and gets a hashed
+  URL. It is the post's cover doodle over its title (Geist 600, 60px) and "rajiv.me", in the same centre square, made
+  from `docs/v4-research/art/og/og-post.html`.
 - **Structured data** (`jsonLd` on `BaseLayout`): the home page is a schema.org `Person` (the real job title, New
   Delhi, the socials, no employer); a post is a `BlogPosting` with its dates and author, and `og:type` `article`.
 - **Feed**: `/rss.xml` (`rss.xml.ts`, written by hand: titles, summaries, dates), linked from the head and the footer.

@@ -20,17 +20,20 @@ export interface Props {
   type?: 'website' | 'article';
   /** Structured data for the page (schema.org), as one object. */
   jsonLd?: Record<string, unknown>;
+  /** The page's own link-preview card, a 1200x630 PNG (a post with a doodle card), and what it shows. */
+  card?: { src: string; alt: string };
   /** false keeps the page out of search: noindex and no canonical (the 404 page). */
   index?: boolean;
 }
 
-const { title = SITE.title, description = SITE.description, splash = false, current, progress = false, type = 'website', jsonLd, index = true } = Astro.props;
+// The link-preview card for every page without its own: the mark in a rocket's orbit over the name, all inside the centre
+// square so a square thumbnail crop keeps it (public/og-card.png). Rename the file when it changes: previews cache by URL.
+const SITE_CARD = { src: '/og-card.png', alt: `${SITE.name}, rajiv.me. The orange hexagon mark with a line-drawn rocket circling it on a dashed orbit.` };
+const { title = SITE.title, description = SITE.description, splash = false, current, progress = false, type = 'website', jsonLd, card = SITE_CARD, index = true } = Astro.props;
 // No trailing slash (trailingSlash: 'never'); the root stays `/`.
 const path = Astro.url.pathname;
 const canonical = new URL(path.length > 1 ? path.replace(/\/+$/, '') : path, Astro.site);
-// One link-preview card for every page: the mark in a rocket's orbit over the name, all inside the centre square so
-// a square thumbnail crop keeps it (public/og-card.png). Rename the file when it changes: previews cache by URL.
-const card = new URL('/og-card.png', Astro.site).href;
+const cardUrl = new URL(card.src, Astro.site).href;
 // ponytail: theme-color follows the system only; a theme picked with the switch keeps the system's bar colour.
 ---
 
@@ -47,16 +50,16 @@ const card = new URL('/og-card.png', Astro.site).href;
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical.href} />
     <meta property="og:locale" content="en_IN" />
-    <meta property="og:image" content={card} />
+    <meta property="og:image" content={cardUrl} />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${SITE.name}, rajiv.me. The orange hexagon mark with a line-drawn rocket circling it on a dashed orbit.`} />
+    <meta property="og:image:alt" content={card.alt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@rajiv_x_" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={card} />
+    <meta name="twitter:image" content={cardUrl} />
     <link rel="alternate" type="application/rss+xml" href="/rss.xml" title={`${SITE.name}, blogs`} />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
     {jsonLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}

@@ -21,11 +21,11 @@ If you only do five, do these.
 
 **Why now:** the attacks are old. AI makes them cheap. Working out how one particular app behaves used to take a person's time. [Okta reports](https://www.okta.com/blog/threat-intelligence/credential-stuffing-attacks-poised-to-accelerate-with-ai/) attackers using AI to tailor password attacks to each site. [Sophos says](https://www.sophos.com/en-us/blog/agentic-ai-framework-drives-web-application-attack) AI agents likely ran parts of a break-in it investigated in 2026.
 
-**How to use the rest:** there are 30 fixes in 9 short parts, and you can do them in any order. Each fix tells you what to do, why it matters and what to check.
+**How to use the rest:** there are 30 fixes in 9 short sections, and you can do them in any order. Each fix tells you what to do, why it matters and what to check.
 
 The examples use Node, Postgres, Stripe, AWS and npm. The ideas carry to any stack.
 
-## Part 1 of 9: Front end
+## Front end
 
 Fixes 1 to 4. The attacker controls the browser. They can read and change everything you send to it.
 
@@ -89,7 +89,7 @@ Send the policy as `Content-Security-Policy-Report-Only` first. That shows what 
 
 **Quick check:** you can name every script on your checkout page and say why it is there.
 
-## Part 2 of 9: Login
+## Login
 
 Fixes 5 to 7. Attackers often reuse passwords that leaked from other sites.
 
@@ -130,7 +130,7 @@ Don't lock the account. An attacker could use that to lock out real users.
 
 **Quick check:** ten wrong passwords for one account, from two networks, get slower each time.
 
-## Part 3 of 9: Tokens
+## Tokens
 
 Fixes 8 to 10. After login, whoever holds the token is the user.
 
@@ -189,7 +189,7 @@ Set-Cookie: __Host-access=...; Path=/; Max-Age=600; Secure; HttpOnly; SameSite=L
 
 **Quick check:** in your browser's developer tools, the cookie shows `Secure`, `HttpOnly` and `SameSite`, and nothing in `localStorage` holds a token. A request that changes data, sent with an untrusted `Origin`, is refused and changes nothing.
 
-## Part 4 of 9: API
+## API
 
 Fixes 11 to 15. Assume the caller is a script, not your front end.
 
@@ -279,7 +279,7 @@ Also cap page size, body size and query time. Keep the counters in a shared stor
 
 **That's the halfway point.**
 
-## Part 5 of 9: Database
+## Database
 
 Fixes 16 to 19. Assume one bad request gets this far. These fixes decide how much it can reach.
 
@@ -344,7 +344,7 @@ The first query lists the account and every role it belongs to. You should recog
 
 **Quick check:** you have restored that copy once and know the time it takes.
 
-## Part 6 of 9: Services and secrets
+## Services and secrets
 
 Fixes 20 to 22. After a break-in, your credentials decide how far the attacker gets.
 
@@ -388,9 +388,9 @@ Fixes 20 to 22. After a break-in, your credentials decide how far the attacker g
 
 **Quick check:** your app refuses `http://169.254.169.254/` and `http://127.0.0.1/`, and also refuses a link that redirects to either.
 
-## Part 7 of 9: Payments
+## Payments
 
-Fixes 23 to 25. **Skip to part 8 if** you don't take payments.
+Fixes 23 to 25. **Skip to fix 26 if** you don't take payments.
 
 ### 23. Set the price on the server
 
@@ -432,7 +432,7 @@ Before you mark the order paid, confirm that the payment succeeded and matches t
 
 **Five fixes left.**
 
-## Part 8 of 9: Dependencies and AI features
+## Dependencies and AI
 
 Fixes 26 and 27. Both are about things you didn't write running inside your system.
 
@@ -465,7 +465,7 @@ Enforce that limit in your application code, not in the prompt. Run the model's 
 
 **Quick check:** even when the model asks for a forbidden action, your app refuses it.
 
-## Part 9 of 9: Detect and respond
+## Detect and respond
 
 Fixes 28 to 30. Something will get through one day. These fixes decide how fast you react.
 

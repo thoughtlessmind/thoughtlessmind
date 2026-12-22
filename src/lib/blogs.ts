@@ -1,3 +1,4 @@
+import type { ImageMetadata } from 'astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type Post = CollectionEntry<'blogs'>;
@@ -11,6 +12,10 @@ export async function getPosts(): Promise<Post[]> {
 // Each post's cover is a line doodle traced to SVG (ink on currentColor, orange as .o). Not every post has one.
 const covers = import.meta.glob<string>('../assets/covers/*.svg', { query: '?raw', import: 'default', eager: true });
 export const cover = (id: string): string | undefined => covers[`../assets/covers/${id}.svg`];
+
+// A post's own link-preview card (1200x630 PNG), if it has one; the rest use the site's. The URL is hashed, so a new card gets a new one.
+const cards = import.meta.glob<ImageMetadata>('../assets/og/*.png', { import: 'default', eager: true });
+export const card = (id: string): string | undefined => cards[`../assets/og/${id}.png`]?.src;
 
 /** Reading time at 230 words a minute, never under one. */
 export const minutes = (body = '') => Math.max(1, Math.round(body.trim().split(/\s+/).length / 230));
