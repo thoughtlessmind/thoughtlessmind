@@ -89,8 +89,9 @@ const pageTitle = title.length > 46 ? title : `${title}, ${SITE.name}`;
         <button class="copy" type="button" data-copy={md}>
           <svg class="i i-copy" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" set:html={inner(copyIcon)} />
           <svg class="i i-done" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" set:html={inner(checkIcon)} />
-          <span aria-live="polite">Copy as Markdown</span>
+          <span>Copy as Markdown</span>
         </button>
+        <span class="sr-only" role="status"></span>
         <a class="md" href={md}>
           <svg class="i" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" set:html={inner(mdIcon)} />
           <span class="ul">View as Markdown</span>
@@ -134,8 +135,9 @@ const pageTitle = title.length > 46 ? title : `${title}, ${SITE.name}`;
           <button class="copy hit" type="button" data-copy={md}>
             <svg class="i i-copy" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" set:html={inner(copyIcon)} />
             <svg class="i i-done" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" set:html={inner(checkIcon)} />
-            <span aria-live="polite">Copy as Markdown</span>
+            <span>Copy as Markdown</span>
           </button>
+          <span class="sr-only" role="status"></span>
           <a class="md hit" href={md}>
             <svg class="i" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false" set:html={inner(mdIcon)} />
             <span class="ul">View as Markdown</span>
@@ -168,6 +170,8 @@ const pageTitle = title.length > 46 ? title : `${title}, ${SITE.name}`;
 </BaseLayout>
 
 <script>
+  import { announce } from '../../scripts/announce';
+
   // Contents scroll spy: the active heading is the last one above 30% of the viewport. The observer's root runs from
   // far above the page down to that line, so a heading flips exactly when it crosses it, however far a jump goes,
   // and a still page does no work.
@@ -190,8 +194,10 @@ const pageTitle = title.length > 46 ? title : `${title}, ${SITE.name}`;
 
   // Copy as Markdown: fetch the post's .md and put it on the clipboard. Safari only allows a clipboard write inside
   // the click itself, so where it can, the fetch goes in as a pending ClipboardItem rather than being awaited first.
-  for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+  // `.copy` only: the header's Say hi copy button carries data-copy too and has its own handler.
+  for (const btn of document.querySelectorAll<HTMLButtonElement>('.copy[data-copy]')) {
     const label = btn.querySelector('span')!;
+    const status = btn.nextElementSibling!;
     let reset = 0;
     btn.addEventListener('click', async () => {
       const text = () => fetch(btn.dataset.copy!).then((r) => (r.ok ? r.text() : Promise.reject(r.status)));
@@ -206,7 +212,9 @@ const pageTitle = title.length > 46 ? title : `${title}, ${SITE.name}`;
         btn.classList.add('done');
       } catch {
         label.textContent = 'Copy failed';
+        btn.classList.remove('done');
       }
+      announce(status, label.textContent);
       clearTimeout(reset);
       reset = window.setTimeout(() => {
         label.textContent = 'Copy as Markdown';

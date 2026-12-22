@@ -92,8 +92,8 @@ worst token is 4.9:1 on the light panel and 6.0:1 on the dark one.
   28px; every link scrolls to its home section, from any page, and the blogs index is reached from the section's
   "All blogs"), then on the right `.reach` (the X icon, 17px, and "Say hi", a pill with a 1px `--frame` border) and the
   theme switch. "Say hi" opens a native popover (`#say-hi`, light dismiss and Esc built in) anchored 10px under it
-  (84px down without anchor positioning): a muted line, then Email (mailto, with a Copy button that reads "Copied", announced politely, for
-  1.6s), LinkedIn and X, split by `--line` hairlines, on `--raised` (a layer lighter than the page, so it reads apart from it and from the lifted bar) with a 1px `--line` border, 14px radius and the
+  (84px down without anchor positioning): a muted line, then Email (mailto, with a Copy button that reads "Copied" or "Copy failed" for
+  1.6s, read out by a `role="status"` span beside it), LinkedIn and X, split by `--line` hairlines, on `--raised` (a layer lighter than the page, so it reads apart from it and from the lifted bar) with a 1px `--line` border, 14px radius and the
   header's shadows. It fades and drops 6px in over 180 ms and leaves in 120 ms; under reduced motion it just appears. At 640px and under
   the X icon goes (X is in the popover). The current link has a small `--accent` underline (`.nav-line`: 16 x 2px,
   radius 1px, 5px under the nav, centred under the label), so no label moves: `aria-current="page"` on the blogs
@@ -114,7 +114,7 @@ worst token is 4.9:1 on the light panel and 6.0:1 on the dark one.
 - **Theme switch** (`ThemeToggle.astro`): an icon button (20px, 32px hit area, drawn in Phosphor's regular weight)
   showing the theme it switches to: a sun on dark, a moon on light, one drawing that morphs between them (§4). CSS
   sets its state, `--m` 0 or 1, with the same rules as the tokens, so it is right before any script runs; the name says the action ("Switch to light theme"). It follows the system until clicked,
-  then stores `localStorage['theme']` and fires `theme:change` on window. One script drives every switch on a page.
+  then stores `localStorage['theme']` only while the pick differs from the system (switching back to the system's theme forgets it), syncs other tabs through the `storage` event, and fires `theme:change` on window. One script drives every switch on a page.
   A click pours the new theme out of the switch (§4). It holds the right margin's auto space. (The palette trial,
   orange, jade and blue from a dot beside it, ended on 12 Nov: orange stays, and the pre-paint script clears the old
   `localStorage['palette']`.)
@@ -145,7 +145,7 @@ worst token is 4.9:1 on the light panel and 6.0:1 on the dark one.
   not read as links.
 - **Browser surfaces**: `::selection` is a soft orange wash, `--sel-ink` (the text colour) on `--sel-bg` (the logo
   orange laid 30% into the dark page, 26% into the light one), a gentle highlight rather than a flip to the other theme, and it fades in and out (§4, Selection); the caret is `--accent`, the scrollbar is
-  thin in half-`--muted` on transparent, and every `time` uses tabular numbers.
+  half-`--muted` on transparent at its default width, and every `time` uses tabular numbers.
 - Hairlines between label rows (the landing facts, Lately), between blogs list rows and years, and under the lifted
   header. No boxes or gradients; the lifted header is the only shadow. Code sits on `--panel`; project stills and post
   covers have no fill, only a 1px `--frame` border (the text colour at 16%).
@@ -445,7 +445,7 @@ minmax(0, 1fr)`, gap 64px, so the article is centred (it gives up its centre nea
   is one); then under a hairline "On this page" and the `##` headings (when there are two or more; `--muted`, the
   active one `--ink` with the `--accent` dot); then two controls with 16px Phosphor icons: "Copy as Markdown"
   (fetches the post's `.md` into the clipboard; the icon becomes an `--accent` tick and the label "Copied" for 2 s,
-  announced by an `aria-live` region) and "View as Markdown".
+  read out by a `role="status"` span beside the button) and "View as Markdown".
 - **Article**, 44em (20% wider than the old 37em): the title (`--t-xl`), the description as a dek (`--t-sm`, `--muted`), the
   cover (16:10 `--panel`, posts without one have none), then the prose, 17px/1.7, text, code, tables and images all on
   the 44em measure (about 90 characters a line). h2 at `--t-m` (a step over the dek and the list titles), inline code on

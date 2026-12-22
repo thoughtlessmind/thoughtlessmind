@@ -46,7 +46,8 @@ const { current, progress = false } = Astro.props;
         <ul>
           <li class="hi-mail">
             <a href={`mailto:${SITE.email}`}><span>Email</span><span class="hi-sub">{SITE.email}</span></a>
-            <button type="button" class="hi-copy" data-copy={SITE.email} aria-live="polite">Copy</button>
+            <button type="button" class="hi-copy" data-copy={SITE.email}>Copy</button>
+            <span class="sr-only" role="status"></span>
           </li>
           <li><a href={SITE.socials.linkedin} rel="noopener" target="_blank"><span>LinkedIn</span><span class="hi-sub">Message me</span><span class="sr-only"> (opens in a new tab)</span></a></li>
           <li><a href={SITE.socials.x} rel="noopener" target="_blank"><span>X</span><span class="hi-sub">@{SITE.socials.x.split('/').pop()}</span><span class="sr-only"> (opens in a new tab)</span></a></li>
@@ -60,6 +61,8 @@ const { current, progress = false } = Astro.props;
 <div class="top-at" data-top-at aria-hidden="true"></div>
 
 <script>
+  import { announce } from '../scripts/announce';
+
   // The header lifts on scroll through a CSS scroll-driven animation (global.css). Where `animation-timeline` is
   // missing, a 1px sentinel 60px down the page sets html.lifted once it has scrolled out of view.
   const at = document.querySelector('[data-top-at]');
@@ -111,14 +114,21 @@ const { current, progress = false } = Astro.props;
     scrollTo({ top: 0 });
   });
 
-  // Say hi: a native popover (light dismiss and Esc for free). Copy puts the address on the clipboard and says so.
-  document.querySelectorAll<HTMLButtonElement>('.hi-copy').forEach((b) =>
+  // Say hi: a native popover (light dismiss and Esc for free). Copy puts the address on the clipboard and says so, on
+  // the button and in the status span beside it; a refused write says that too.
+  document.querySelectorAll<HTMLButtonElement>('.hi-copy').forEach((b) => {
+    let reset = 0;
     b.addEventListener('click', async () => {
+      let msg = 'Copied';
       try {
         await navigator.clipboard.writeText(b.dataset.copy!);
-        b.textContent = 'Copied';
-        setTimeout(() => (b.textContent = 'Copy'), 1600);
-      } catch {}
-    }),
-  );
+      } catch {
+        msg = 'Copy failed';
+      }
+      b.textContent = msg;
+      announce(b.nextElementSibling!, msg, 1600);
+      clearTimeout(reset);
+      reset = window.setTimeout(() => (b.textContent = 'Copy'), 1600);
+    });
+  });
 </script>

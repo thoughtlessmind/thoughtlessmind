@@ -218,7 +218,6 @@
   html {
     scroll-padding-top: calc(var(--head-h) + 24px);
     scrollbar-color: color-mix(in oklab, var(--muted) 50%, transparent) transparent;
-    scrollbar-width: thin;
     caret-color: var(--accent);
   }
   /* In-page links scroll smoothly; instantly under reduced motion. */

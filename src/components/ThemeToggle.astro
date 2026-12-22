@@ -38,12 +38,18 @@
   }
   const changed = () => window.dispatchEvent(new CustomEvent('theme:change'));
 
+  // A click flips what is on screen. Landing back on the system's own theme is undoing the pick, so it is forgotten
+  // and the page follows the system again (an OS that switches at sunset keeps working); only a theme that differs
+  // from the system is stored. A stored pick is kept even if the system later comes round to it.
   const apply = () => {
     const next = isDark() ? 'light' : 'dark';
-    root.dataset.theme = next;
+    const system = light.matches ? 'light' : 'dark';
     try {
-      localStorage.setItem('theme', next);
+      if (next === system) localStorage.removeItem('theme');
+      else localStorage.setItem('theme', next);
     } catch {}
+    if (next === system) delete root.dataset.theme;
+    else root.dataset.theme = next;
     sync();
     changed();
   };
@@ -110,6 +116,15 @@
   btns.forEach((b) => b.addEventListener('click', () => pour(b, apply)));
   light.addEventListener('change', () => {
     if (root.dataset.theme) return; // a picked theme ignores the system
+    sync();
+    changed();
+  });
+  // A pick made in another tab applies here too (no pour: this tab wasn't the one clicked).
+  addEventListener('storage', (e) => {
+    if (e.key !== 'theme' && e.key !== null) return;
+    const t = e.key ? e.newValue : null;
+    if (t === 'dark' || t === 'light') root.dataset.theme = t;
+    else delete root.dataset.theme;
     sync();
     changed();
   });
