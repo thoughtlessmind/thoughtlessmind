@@ -346,9 +346,11 @@ Sections, in order:
    - Projects: the note "Tools I built for my own problems." Four large items: Compare Components, Helm for YouTube, Orca, Diver. Each has
      the name, its kind (`--t-xs`, muted; Orca adds "Coming soon" in `--accent` and has no link until it ships), a
      sentence, two to four points with `--accent` markers, and "Get it for Chrome" underlined, whose hit area is the
-     whole item. The picture is a small 16:10 `--panel` frame with a `--frame` border: Compare Components' phone page
+     whole item. The picture is a small 16:10 `--panel` frame with a 12px radius and a `--line` border. It rises 28px
+     as it scrolls in (view timeline) and 6px on hover or focus (260ms), when the border firms to `--frame`; under reduced
+     motion only the border changes. Inside: Compare Components' phone page
      (`assets/projects/compare.webp`) and Helm's toolbar popup rising out of
-     the bottom (`assets/projects/helm.webp`, cropped from its store screenshot, both 216px wide with 12px around them), Orca's popover
+     the bottom (`assets/projects/helm.webp`, cropped from its store screenshot, both 216px wide with 12px around them, a `--frame` edge and a soft shadow), Orca's popover
      and Diver's outlined page drawn in HTML. Claims come from each project's README or spec. `llms.txt` lists the
      released ones. No "Finished" labels or years: they made working tools read as abandoned.
    - Experience: the note "The teams I’ve built with, newest first." A timeline: per job a 44px `--tile` (radius 11px)

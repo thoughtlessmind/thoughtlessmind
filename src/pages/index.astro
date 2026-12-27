@@ -415,6 +415,11 @@ const person = {
       translate: 0 12px;
     }
   }
+  @keyframes shot-in {
+    from {
+      translate: 0 28px;
+    }
+  }
   @keyframes fade-in {
     from {
       opacity: 0;
@@ -433,6 +438,14 @@ const person = {
       :root :is(.list > ul > li, .feat, .all, .job) {
         animation-timeline: view();
         animation-range: entry 10% entry 60%;
+      }
+      /* Each project's picture keeps rising in its frame a little after its row has landed. */
+      .shot > * {
+        animation: shot-in linear both;
+      }
+      :root .shot > * {
+        animation-timeline: view();
+        animation-range: entry 0% cover 40%;
       }
     }
   }
@@ -463,8 +476,12 @@ const person = {
     display: grid;
     place-items: center;
     aspect-ratio: 16 / 10;
-    overflow: hidden;
-    border: 1px solid var(--frame);
+    /* clip, not hidden: hidden would make the frame the scroller that the pictures' view timeline follows. clip
+       lets the picture stretch the frame, so min-height holds the ratio. */
+    overflow: clip;
+    min-height: 0;
+    border: 1px solid var(--line);
+    border-radius: 12px;
     background: var(--panel);
   }
   /* Compare Components and Helm: the screenshot rises out of the bottom of the frame. */
@@ -475,7 +492,10 @@ const person = {
   .shot img {
     width: min(216px, 100%);
     height: auto;
+    border: 1px solid var(--frame);
+    border-bottom: 0;
     border-radius: 8px 8px 0 0;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.28);
   }
   /* Orca's and Diver's drawings are set at their own sizes, then scaled to fit the small frame. */
   .or,
@@ -629,9 +649,34 @@ const person = {
   .feat:has(.go:is(:focus-visible, :active)) .pn {
     color: var(--accent);
   }
+  /* Pointed at or focused, the frame's border firms up and the picture rises 6px in it. */
+  .shot {
+    transition: border-color 200ms var(--ease);
+  }
+  .feat:has(.go:focus-visible) .shot {
+    border-color: var(--frame);
+  }
+  @media (hover: hover) {
+    .feat:hover .shot {
+      border-color: var(--frame);
+    }
+  }
   @media (prefers-reduced-motion: no-preference) {
     .shot {
-      transition: transform 160ms var(--ease);
+      transition:
+        transform 160ms var(--ease),
+        border-color 200ms var(--ease);
+    }
+    .shot > * {
+      transition: transform 260ms var(--ease);
+    }
+    .feat:has(.go:focus-visible) .shot > * {
+      transform: translateY(-6px);
+    }
+    @media (hover: hover) {
+      .feat:hover .shot > * {
+        transform: translateY(-6px);
+      }
     }
     .feat:has(.go:active) .shot {
       transform: scale(0.97);
