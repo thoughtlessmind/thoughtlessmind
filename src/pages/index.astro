@@ -13,8 +13,7 @@ import { getPosts, iso, month } from '../lib/blogs';
 const all = await getPosts();
 const [lead, ...rest] = all.slice(0, 4);
 // Projects: a picture and what each one does, checked against its own README or spec. Compare's and Helm's
-// pictures are real screenshots; Diver's and Orca's are drawn in HTML below. No `href` means not released yet. llms.txt mirrors the
-// released ones.
+// pictures are real screenshots; Diver's is drawn in HTML below. llms.txt mirrors them.
 const tools = [
   {
     id: 'compare',
@@ -42,17 +41,6 @@ const tools = [
     ],
     go: 'Get it for Chrome',
     href: 'https://chromewebstore.google.com/detail/helm-for-youtube/eddgjdpcpplgboddgibajnbncdepjdgg',
-  },
-  {
-    id: 'orca',
-    name: 'Orca',
-    meta: 'Mac app',
-    text: 'A menu bar timer that you and an AI agent can both run. You share one timer, so either of you can pause what the other started.',
-    points: [
-      'Start one with a click, or type a time and press Return.',
-      'An agent can start, pause, cancel or wait on it through six MCP tools.',
-      'A small floating countdown can stay above your other windows.',
-    ],
   },
   {
     id: 'diver',
@@ -179,45 +167,28 @@ const person = {
           <li class="feat">
             <div>
               <h3 class="pn">{t.name}</h3>
-              <p class="kind">
-                {t.meta}
-                {!t.href && <span class="soon">Coming soon</span>}
-              </p>
+              <p class="kind">{t.meta}</p>
               <p class="cs">{t.text}</p>
               <ul class="wk">
                 {t.points.map((x) => (
                   <li>{x}</li>
                 ))}
               </ul>
-              {t.href && (
-                <a
-                  class="go"
-                  href={t.href}
-                  rel="noopener"
-                  target="_blank"
-                  aria-label={`${t.go}: ${t.name} (opens in a new tab)`}
-                  data-umami-event="project"
-                  data-umami-event-name={t.name}
-                >
-                  {t.go}
-                </a>
-              )}
+              <a
+                class="go"
+                href={t.href}
+                rel="noopener"
+                target="_blank"
+                aria-label={`${t.go}: ${t.name} (opens in a new tab)`}
+                data-umami-event="project"
+                data-umami-event-name={t.name}
+              >
+                {t.go}
+              </a>
             </div>
             <div class:list={['shot', t.id]} aria-hidden="true">
               {t.id === 'compare' && <img src={compare.src} alt="" width={compare.width} height={compare.height} loading="lazy" decoding="async" />}
               {t.id === 'helm' && <img src={helm.src} alt="" width={helm.width} height={helm.height} loading="lazy" decoding="async" />}
-              {t.id === 'orca' && (
-                <span class="or">
-                  <span class="or-l">Write the draft</span>
-                  <span class="or-t">18:42</span>
-                  <span class="or-c">Ends at 4:30 PM</span>
-                  <span class="or-c">Started by an agent</span>
-                  <span class="or-b">
-                    <span>Pause</span>
-                    <span>Cancel</span>
-                  </span>
-                </span>
-              )}
               {t.id === 'diver' && (
                 <span class="dv">
                   <span class="dv-top">
@@ -468,10 +439,6 @@ const person = {
     font-size: var(--t-xs);
     color: var(--muted);
   }
-  .soon {
-    margin-left: 12px;
-    color: var(--accent);
-  }
   .shot {
     display: grid;
     place-items: center;
@@ -497,53 +464,10 @@ const person = {
     border-radius: 8px 8px 0 0;
     box-shadow: 0 8px 24px rgb(0 0 0 / 0.28);
   }
-  /* Orca's and Diver's drawings are set at their own sizes, then scaled to fit the small frame. */
-  .or,
-  .dv {
-    zoom: 0.7;
-  }
-  /* Orca: its popover with a timer an agent started. */
-  .or {
-    display: grid;
-    gap: 4px;
-    width: 220px;
-    padding: 16px;
-    border: 1px solid var(--frame);
-    border-radius: 12px;
-    background: var(--bg);
-    font-size: 13px;
-    line-height: 1.4;
-  }
-  .or-l {
-    font-weight: 500;
-  }
-  .or-t {
-    font-size: 44px;
-    font-weight: 500;
-    line-height: 1.1;
-    letter-spacing: -0.03em;
-    font-variant-numeric: tabular-nums;
-  }
-  .or-c {
-    color: var(--muted);
-  }
-  .or-b {
-    display: flex;
-    gap: 8px;
-    margin-top: 8px;
-  }
-  .or-b span {
-    padding: 3px 12px;
-    border: 1px solid var(--frame);
-    border-radius: 6px;
-  }
-  .or-b span:first-child {
-    border-color: var(--ink);
-    background: var(--ink);
-    color: var(--bg);
-  }
   /* Diver: every element outlined. */
   .dv {
+    /* Drawn at its own size, then scaled to fit the small frame. */
+    zoom: 0.7;
     display: grid;
     gap: 7px;
     width: 240px;
@@ -618,8 +542,17 @@ const person = {
   .feat .cs {
     margin-top: 8px;
   }
+  /* The text runs the full column, so most briefs fit one line. The points step in under the brief with quiet dots:
+     the title and link already carry the accent. */
   .feat :is(.cs, .wk) {
+    max-width: none;
     font-size: var(--t-xs);
+  }
+  .feat .wk {
+    padding-left: 20px;
+  }
+  .feat .wk li::marker {
+    color: var(--muted);
   }
   .go {
     display: inline-block;

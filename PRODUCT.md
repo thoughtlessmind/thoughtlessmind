@@ -46,8 +46,6 @@ production, evals and guardrails, coding agents as daily tools), the writing, an
 - Blogs: six real posts (two from 2021 and 2023, four Material UI answers rewritten in 2026) and six placeholder
   posts on his AI and web topics, marked with a YAML comment and `draft: true`, so they are not built or listed
   until he has rewritten or confirmed each one (hidden 11 Nov, his call).
-- Orca (a macOS menu bar timer that people and agents drive over MCP) is unreleased: mention only, no link, until it
-  ships. Then it becomes a project with a screenshot.
 - No testimonials, client logos, metrics or user counts exist. Never fabricate them.
 
 ## Product Principles

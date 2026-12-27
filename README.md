@@ -5,7 +5,6 @@ I'm a software engineer in New Delhi. I build with AI every day, and I put langu
 - [Compare Components](https://compareparts.3dfox.ai): live electronic part prices from six Indian stores, for you or for your AI agent through its [MCP server](https://compareparts.3dfox.ai/mcp).
 - [Helm for YouTube](https://github.com/thoughtlessmind/helm-youtube): a Chrome extension that takes the noise out of YouTube and adds one queue shared by every tab.
 - [Diver](https://github.com/thoughtlessmind/diver): a Chrome extension that outlines every element on a page.
-- Orca, coming soon: a Mac menu bar timer that you and an AI agent can both run.
 
 ### Latest post
 
