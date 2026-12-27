@@ -5,16 +5,30 @@ import PostCard from '../components/PostCard.astro';
 import { SITE } from '../consts';
 import swipejobs from '../assets/logos/swipejobs.png';
 import influence from '../assets/logos/influence.png';
+import compare from '../assets/projects/compare.webp';
 import helm from '../assets/projects/helm.webp';
 import { getPosts, iso, month } from '../lib/blogs';
 
 // The newest post leads with its drawing; the next three are a title and a date; /blogs has the rest.
 const all = await getPosts();
 const [lead, ...rest] = all.slice(0, 4);
-// Projects: a picture and what each one does, checked against its own README or spec. Helm's picture is a real
-// screenshot; Diver's and Orca's are drawn in HTML below. No `href` means not released yet. llms.txt mirrors the
+// Projects: a picture and what each one does, checked against its own README or spec. Compare's and Helm's
+// pictures are real screenshots; Diver's and Orca's are drawn in HTML below. No `href` means not released yet. llms.txt mirrors the
 // released ones.
 const tools = [
+  {
+    id: 'compare',
+    name: 'Compare Components',
+    meta: 'Website and MCP server',
+    text: 'Compares electronic part prices and stock across six Indian stores, for you or for your AI agent.',
+    points: [
+      'An agent can search the same live prices through one MCP tool.',
+      'Groups the same part from different stores, even when they name it differently.',
+      'Paste a parts list to see the lowest total across stores.',
+    ],
+    go: 'Compare part prices',
+    href: 'https://compareparts.3dfox.ai',
+  },
   {
     id: 'helm',
     name: 'Helm for YouTube',
@@ -123,9 +137,9 @@ const person = {
         <span class="st rise" style="--d:190">Software you don’t <br />have to think about.</span>
       </h1>
       <p class="intro rise" style="--d:300">
-        I’m a software engineer in New Delhi. I build{' '}
-        <span class="hl">web and native apps and the backends behind them</span>. Lately I put language models to work
-        inside real products.
+        I’m a software engineer in New Delhi. I build with AI, and{' '}
+        <span class="hl">put language models to work inside real products</span>: web and native apps, and the backends
+        behind them.
       </p>
     </div>
     <div class="art"><Doodle /></div>
@@ -190,6 +204,7 @@ const person = {
               )}
             </div>
             <div class:list={['shot', t.id]} aria-hidden="true">
+              {t.id === 'compare' && <img src={compare.src} alt="" width={compare.width} height={compare.height} loading="lazy" decoding="async" />}
               {t.id === 'helm' && <img src={helm.src} alt="" width={helm.width} height={helm.height} loading="lazy" decoding="async" />}
               {t.id === 'orca' && (
                 <span class="or">
@@ -452,8 +467,8 @@ const person = {
     border: 1px solid var(--frame);
     background: var(--panel);
   }
-  /* Helm: its popup rises out of the bottom of the frame. */
-  .shot.helm {
+  /* Compare Components and Helm: the screenshot rises out of the bottom of the frame. */
+  .shot:is(.compare, .helm) {
     place-items: start center;
     padding: 32px 32px 0;
   }

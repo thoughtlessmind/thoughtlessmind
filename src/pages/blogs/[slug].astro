@@ -115,7 +115,8 @@ const pageTitle = title.length > 46 ? title : `${title}, ${SITE.name}`;
       {/* Who wrote it, for a reader who landed here from a search and has not seen the home page. */}
       <p class="by">
         Written by <a class="ul" href="/">{SITE.name}</a>, a software engineer in New Delhi. If something here is wrong
-        or unclear, write to me at <a class="ul" href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+        or unclear, write to me at <a class="ul" href={`mailto:${SITE.email}`}>{SITE.email}</a>. I post what I’m building on{' '}
+        <a class="ul" href={SITE.socials.x} rel="noopener" target="_blank" data-umami-event="social" data-umami-event-name="X">X<span class="sr-only"> (opens in a new tab)</span></a>.
       </p>
       <div class="end">
         {

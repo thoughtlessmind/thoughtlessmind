@@ -341,10 +341,11 @@ Sections, in order:
      /blogs dek), then the newest post as `PostCard lead` (its cover at 16:10), the next three as rows (title, month),
      then "Read all 7 posts" (`.all`, `--t-s`, 500, the live count) between hairlines, with a `--accent` arrow at the
      far end that slides 6px on hover (reduced motion: it stays).
-   - Projects: the note "Tools I built for my own problems." Three large items: Helm for YouTube, Orca, Diver. Each has
+   - Projects: the note "Tools I built for my own problems." Four large items: Compare Components, Helm for YouTube, Orca, Diver. Each has
      the name, its kind (`--t-xs`, muted; Orca adds "Coming soon" in `--accent` and has no link until it ships), a
      sentence, two to four points with `--accent` markers, and "Get it for Chrome" underlined, whose hit area is the
-     whole item. The picture is a 16:10 `--panel` frame with a `--frame` border: Helm's toolbar popup rising out of
+     whole item. The picture is a 16:10 `--panel` frame with a `--frame` border: Compare Components' phone page
+     (`assets/projects/compare.webp`) and Helm's toolbar popup rising out of
      the bottom (`assets/projects/helm.webp`, cropped from its store screenshot, at most 300px wide), Orca's popover
      and Diver's outlined page drawn in HTML. Claims come from each project's README or spec. `llms.txt` lists the
      released ones. No "Finished" labels or years: they made working tools read as abandoned.
