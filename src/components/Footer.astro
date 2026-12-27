@@ -2,7 +2,7 @@
 import { SITE } from '../consts';
 
 const socials = [
-  ['GitHub, thoughtlessmind', SITE.socials.github],
+  ['GitHub', SITE.socials.github],
   ['LinkedIn', SITE.socials.linkedin],
   ['X', SITE.socials.x],
   ['Stack Overflow', SITE.socials.stackoverflow],
@@ -17,7 +17,7 @@ const socials = [
         socials.map(([label, href]) => (
           <li>
             <a class="ul hit" href={href} rel="noopener me" target="_blank" data-umami-event="social" data-umami-event-name={label}>
-              {label}<span class="sr-only"> (opens in a new tab)</span>
+              {label === 'GitHub' ? 'GitHub, thoughtlessmind' : label}<span class="sr-only"> (opens in a new tab)</span>
             </a>
           </li>
         ))
