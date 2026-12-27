@@ -344,14 +344,14 @@ Sections, in order:
      /blogs dek), then the newest post as `PostCard lead` (its cover at 16:10), the next three as rows (title, month),
      then "Read all 7 posts" (`.all`, `--t-s`, 500, the live count) between hairlines, with a `--accent` arrow at the
      far end that slides 6px on hover (reduced motion: it stays).
-   - Projects: the note "Tools I built for my own problems." Three items: Compare Components, Helm for YouTube, Diver. Each has
+   - Projects: the note "Tools I built for my own problems." Four items: Compare Components, Theme Genie, Helm for YouTube, Diver. Each has
      the name with its kind on the same line (`--t-xs`, muted), a
      one-line brief, two points indented 20px with `--muted` markers. The name is the link (1px `--muted` underline)
      and its hit area is the whole item. The picture is a small 16:10 `--panel` frame with a 12px radius and a `--line` border. It rises 28px
      as it scrolls in (view timeline) and 6px on hover or focus (260ms), when the border firms to `--frame`; under reduced
      motion only the border changes. Inside: Compare Components' phone page
-     (`assets/projects/compare.webp`) and Helm's toolbar popup rising out of
-     the bottom (`assets/projects/helm.webp`, cropped from its store screenshot, both filling the frame with 12px around them, a `--frame` edge and a soft shadow),
+     (`assets/projects/compare.webp`), Theme Genie's (`assets/projects/genie.webp`) and Helm's toolbar popup rising out of
+     the bottom (`assets/projects/helm.webp`, cropped from its store screenshot, all filling the frame with 12px around them, a `--frame` edge and a soft shadow),
      and Diver's outlined page drawn in HTML. Claims come from each project's README or spec. `llms.txt` lists the
      released ones. No "Finished" labels or years: they made working tools read as abandoned.
    - Experience: the note "The teams I’ve built with, newest first." A timeline: per job a 44px `--tile` (radius 11px)

@@ -6,6 +6,7 @@ import { getPosts } from '../lib/blogs';
 // else to find him. The projects are the home page's released ones.
 const projects = [
   ['Compare Components', 'https://compareparts.3dfox.ai', 'Compares electronic part prices and stock across six Indian stores. Agents can search the same live prices through its MCP server, https://compareparts.3dfox.ai/mcp.'],
+  ['Theme Genie', 'https://theme-genie.com/beta/', 'Shows 20 UI styles working and gives an AI agent the prompt to build each one. Includes a free visual theme editor for Material UI.'],
   ['Helm for YouTube', 'https://chromewebstore.google.com/detail/helm-for-youtube/eddgjdpcpplgboddgibajnbncdepjdgg', 'A Chrome extension that takes the noise out of YouTube and adds a queue shared by every tab, channel groups, a speed for each channel and private notes.'],
   ['Diver', 'https://chrome.google.com/webstore/detail/diver/onfnfdmnccoaknhjinebmlncejnofhoc', 'Outlines every element on a page, so you can see the layout you are debugging.'],
 ];

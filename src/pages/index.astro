@@ -6,14 +6,15 @@ import { SITE } from '../consts';
 import swipejobs from '../assets/logos/swipejobs.png';
 import influence from '../assets/logos/influence.png';
 import compare from '../assets/projects/compare.webp';
+import genie from '../assets/projects/genie.webp';
 import helm from '../assets/projects/helm.webp';
 import { getPosts, iso, month } from '../lib/blogs';
 
 // The newest post leads with its drawing; the next three are a title and a date; /blogs has the rest.
 const all = await getPosts();
 const [lead, ...rest] = all.slice(0, 4);
-// Projects: a picture and what each one does, checked against its own README or spec. Compare's and Helm's
-// pictures are real screenshots; Diver's is drawn in HTML below. llms.txt mirrors them.
+// Projects: a picture and what each one does, checked against its own README or spec. Compare's, Theme
+// Genie's and Helm's pictures are real screenshots; Diver's is drawn in HTML below. llms.txt mirrors them.
 const tools = [
   {
     id: 'compare',
@@ -25,6 +26,17 @@ const tools = [
       'Paste a parts list to see the lowest total across stores.',
     ],
     href: 'https://compareparts.3dfox.ai',
+  },
+  {
+    id: 'genie',
+    name: 'Theme Genie',
+    meta: 'Website, new version in beta',
+    text: 'Shows you a UI style working, then gives your AI agent the prompt to build it.',
+    points: [
+      '20 styles, from Swiss to pixel art, each with a working example.',
+      'Includes a free visual theme editor for Material UI.',
+    ],
+    href: 'https://theme-genie.com/beta/',
   },
   {
     id: 'helm',
@@ -176,6 +188,7 @@ const person = {
             </div>
             <div class:list={['shot', t.id]} aria-hidden="true">
               {t.id === 'compare' && <img src={compare.src} alt="" width={compare.width} height={compare.height} loading="lazy" decoding="async" />}
+              {t.id === 'genie' && <img src={genie.src} alt="" width={genie.width} height={genie.height} loading="lazy" decoding="async" />}
               {t.id === 'helm' && <img src={helm.src} alt="" width={helm.width} height={helm.height} loading="lazy" decoding="async" />}
               {t.id === 'diver' && (
                 <span class="dv">
@@ -447,8 +460,8 @@ const person = {
     border-radius: 12px;
     background: var(--panel);
   }
-  /* Compare Components and Helm: the screenshot rises out of the bottom of the frame. */
-  .shot:is(.compare, .helm) {
+  /* Compare Components, Theme Genie and Helm: the screenshot rises out of the bottom of the frame. */
+  .shot:is(.compare, .genie, .helm) {
     place-items: start center;
     padding: 12px 12px 0;
   }

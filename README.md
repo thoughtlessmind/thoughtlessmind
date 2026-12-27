@@ -3,6 +3,7 @@ I'm a software engineer in New Delhi. I build with AI every day, and I put langu
 ### Things I've built
 
 - [Compare Components](https://compareparts.3dfox.ai): live electronic part prices from six Indian stores, for you or for your AI agent through its [MCP server](https://compareparts.3dfox.ai/mcp).
+- [Theme Genie](https://theme-genie.com/beta/): shows you a UI style working, then gives your AI agent the prompt to build it. In beta.
 - [Helm for YouTube](https://github.com/thoughtlessmind/helm-youtube): a Chrome extension that takes the noise out of YouTube and adds one queue shared by every tab.
 - [Diver](https://github.com/thoughtlessmind/diver): a Chrome extension that outlines every element on a page.
 
