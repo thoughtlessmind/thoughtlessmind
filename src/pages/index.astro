@@ -22,7 +22,6 @@ const tools = [
     text: 'Compares electronic part prices and stock across six Indian stores, for you or for your AI agent.',
     points: [
       'An agent can search the same live prices through one MCP tool.',
-      'Groups the same part from different stores, even when they name it differently.',
       'Paste a parts list to see the lowest total across stores.',
     ],
     go: 'Compare part prices',
@@ -35,9 +34,7 @@ const tools = [
     text: 'Takes the noise out of YouTube and adds what it lacks. No account, no tracking.',
     points: [
       'One queue shared by every tab, still there after a restart.',
-      'Hides Shorts and, in focus mode, the feed, recommendations and comments.',
-      'Skips sponsor reads and remembers a speed for each channel.',
-      'Channel groups, private notes on any video and a daily watch-time reminder.',
+      'Hides Shorts, plus the feed and comments in focus mode.',
     ],
     go: 'Get it for Chrome',
     href: 'https://chromewebstore.google.com/detail/helm-for-youtube/eddgjdpcpplgboddgibajnbncdepjdgg',
@@ -46,7 +43,7 @@ const tools = [
     id: 'diver',
     name: 'Diver',
     meta: 'Chrome extension',
-    text: 'Outlines every element on a page, so you can see the boxes, nesting and spacing of a layout you didn’t write.',
+    text: 'Outlines every element on a page, so you can see how a layout is built.',
     points: ['One click turns the outlines on, another turns them off.', 'Open source, under the MIT licence.'],
     go: 'Get it for Chrome',
     href: 'https://chrome.google.com/webstore/detail/diver/onfnfdmnccoaknhjinebmlncejnofhoc',
@@ -166,8 +163,10 @@ const person = {
         tools.map((t) => (
           <li class="feat">
             <div>
-              <h3 class="pn">{t.name}</h3>
-              <p class="kind">{t.meta}</p>
+              <div class="hd">
+                <h3 class="pn">{t.name}</h3>
+                <p class="kind">{t.meta}</p>
+              </div>
               <p class="cs">{t.text}</p>
               <ul class="wk">
                 {t.points.map((x) => (
@@ -420,13 +419,13 @@ const person = {
       }
     }
   }
-  /* A project: the text leads, and a small picture sits in the same right-hand column as the Experience dates. The link covers the whole
+  /* A project: a small picture on the text edge and its text right beside it, about as tall, so rows end evenly. The link covers the whole
      item, so the picture is clickable too. */
   .feat {
     position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) var(--media);
-    gap: 48px;
+    grid-template-columns: var(--media) minmax(0, 1fr);
+    gap: 32px;
     align-items: start;
     padding-block: 24px;
     border-top: 1px solid var(--line);
@@ -434,12 +433,18 @@ const person = {
   .feat .pn {
     font-size: var(--t-sm);
   }
+  .hd {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 12px;
+  }
   .kind {
-    margin-top: 4px;
     font-size: var(--t-xs);
     color: var(--muted);
   }
   .shot {
+    order: -1;
     display: grid;
     place-items: center;
     aspect-ratio: 16 / 10;
@@ -540,15 +545,17 @@ const person = {
     text-wrap: pretty;
   }
   .feat .cs {
-    margin-top: 8px;
+    margin-top: 6px;
+    color: var(--ink);
   }
-  /* The text runs the full column, so most briefs fit one line. The points step in under the brief with quiet dots:
+  /* The brief reads first, in ink at the body size, on one line where the column allows. The points step in under the brief with quiet dots:
      the title and link already carry the accent. */
   .feat :is(.cs, .wk) {
     max-width: none;
-    font-size: var(--t-xs);
   }
   .feat .wk {
+    margin-top: 10px;
+    font-size: var(--t-xs);
     padding-left: 20px;
   }
   .feat .wk li::marker {
@@ -923,7 +930,6 @@ const person = {
       gap: 16px;
     }
     .shot {
-      order: -1;
       aspect-ratio: auto;
       height: 150px;
     }
