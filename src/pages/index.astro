@@ -8,11 +8,12 @@ import influence from '../assets/logos/influence.png';
 import compare from '../assets/projects/compare.webp';
 import genie from '../assets/projects/genie.webp';
 import helm from '../assets/projects/helm.webp';
-import { getPosts, iso, month } from '../lib/blogs';
+import { cover, getPosts, iso, month } from '../lib/blogs';
 
-// The newest post leads with its drawing; the next three are a title and a date; /blogs has the rest.
+// The newest post that has a drawing leads; the next three are a title and a date; /blogs has the rest.
 const all = await getPosts();
-const [lead, ...rest] = all.slice(0, 4);
+const lead = all.find((p) => cover(p.id)) ?? all[0];
+const rest = all.filter((p) => p !== lead).slice(0, 3);
 // Projects: a picture and what each one does, checked against its own README or spec. Compare's, Theme
 // Genie's and Helm's pictures are real screenshots; Diver's is drawn in HTML below. llms.txt mirrors them.
 const tools = [
@@ -112,7 +113,7 @@ const person = {
       name: SITE.name,
       alternateName: 'thoughtlessmind',
       url: SITE.url,
-      jobTitle: SITE.role,
+      jobTitle: 'Software engineer',
       description: SITE.description,
       email: `mailto:${SITE.email}`,
       address: { '@type': 'PostalAddress', addressLocality: 'New Delhi', addressCountry: 'IN' },

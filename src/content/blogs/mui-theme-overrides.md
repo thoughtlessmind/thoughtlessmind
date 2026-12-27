@@ -1,19 +1,20 @@
 ---
-title: 'MUI theme shadows, gradient text and scrollable tabs'
-description: "Three MUI answers for v9: 25 theme shadows, gradient text that renders and tabs that scroll."
+title: 'How to override MUI theme shadows (all 25), plus gradient text'
+description: "MUI needs exactly 25 theme shadows. How to override a few and keep the rest, and how to make gradient text render."
 date: 2026-10-07
+updated: 2026-12-27
 code: 'WebkitBackgroundClip'
 ---
 
-`theme.shadows` must hold exactly 25 entries, one for each elevation from 0 to 24, so pad your custom shadows out to 25. Gradient text on `Typography` needs `background-clip: text`, and in a JavaScript style object the prefixed key is `WebkitBackgroundClip`, with a capital W. Tabs that overflow scroll once you add `variant="scrollable"`.
+`theme.shadows` must hold exactly 25 entries, one for each elevation from 0 to 24, so pad your custom shadows out to 25. Gradient text on `Typography` needs `background-clip: text`, and in a JavaScript style object the prefixed key is `WebkitBackgroundClip`, with a capital W.
 
-The questions behind these were asked against Material UI v4 (`@material-ui/core`). Everything below is checked against `@mui/material` 9.4.0 and `@mui/lab` 9.0.0-beta.9, the current releases on 7 October 2026, and each section notes what changed since.
+The questions behind these were asked against Material UI v4 (`@material-ui/core`). Everything below is checked against `@mui/material` 9.6.0, the current release on 27 December 2026, and each section notes what changed since.
 
 ## Overriding theme shadows: all 25 entries
 
 The question was a theme with five `shadows` entries and a console warning: "Material-UI: This elevation 4 is not implemented in the component."
 
-`theme.shadows` is indexed by elevation. Paper's `elevation` prop accepts 0 to 24, and components pick an index by default. In the 9.4.0 source, `AppBar` uses 4, a contained `Button` 2, `SnackbarContent` 6, `Popover` (and so `Menu`) 8, a temporary `Drawer` 16 and `Dialog` 24. Five entries leave most of those undefined. v9's version of the warning reads `MUI: The elevation provided <Paper elevation={8}> is not available in the theme.`
+`theme.shadows` is indexed by elevation. Paper's `elevation` prop accepts 0 to 24, and components pick an index by default. In 9.6.0, `AppBar` uses 4, a contained `Button` 2, `SnackbarContent` 6, `Popover` (and so `Menu`) 8, a temporary `Drawer` 16 and `Dialog` 24. Five entries leave most of those undefined. v9's version of the warning reads `MUI: The elevation provided <Paper elevation={8}> is not available in the theme.`
 
 My answer was to fill the rest with `'none'`. The same idea in v9 and TypeScript:
 
@@ -111,66 +112,15 @@ export default GradientText;
 
 `<GradientText variant="h3">` keeps every `Typography` prop. MDN's `background-clip` page asks you to check contrast with this technique, so test both ends of the gradient against the page background.
 
-## Scrollable tabs
-
-With ten tabs in an `AppBar`, the last ones disappeared on smaller screens. `Tabs` takes `variant="scrollable"`: the row scrolls sideways and arrow buttons appear at its ends.
-
-```tsx title="SectionTabs.tsx"
-import * as React from 'react';
-import Tab from '@mui/material/Tab';
-import Tabs from '@mui/material/Tabs';
-
-const sections = Array.from({ length: 10 }, (_, i) => `Section ${i + 1}`);
-
-export default function SectionTabs() {
-  const [value, setValue] = React.useState(0);
-
-  return (
-    <Tabs
-      value={value}
-      onChange={(_event: React.SyntheticEvent, next: number) => setValue(next)}
-      variant="scrollable"
-      scrollButtons="auto"
-      aria-label="Account sections"
-    >
-      {sections.map((label) => (
-        <Tab key={label} label={label} />
-      ))}
-    </Tabs>
-  );
-}
-```
-
-`scrollButtons="auto"` is the default, written out here for clarity. It shows the arrows only while the tabs overflow, and hides them below the `sm` breakpoint (600px unless you changed it). Add `scrollButtons` and `allowScrollButtonsMobile` to show them on every screen, or `scrollButtons={false}` to never show them.
-
-My original answer put the prop on `TabList` from `@material-ui/lab` (now `@mui/lab`), and that still works: `TabList` accepts every `Tabs` prop. `@mui/lab` is still a beta for v9.
-
-To make every `Tabs` in the app scrollable, set it once in the theme:
-
-```ts title="theme.ts"
-import { createTheme } from '@mui/material/styles';
-
-const theme = createTheme({
-  components: {
-    MuiTabs: {
-      defaultProps: {
-        variant: 'scrollable',
-      },
-    },
-  },
-});
-
-export default theme;
-```
-
-If you customized the arrows on an older version: v9 removed `ScrollButtonComponent` and `TabScrollButtonProps`. Use `slots.scrollButtons` and `slotProps.scrollButtons` instead.
+Scrollable tabs used to be the third answer here. They now have [their own post](/blogs/mui-scrollable-tabs).
 
 ## More MUI answers
 
-- [Remove or restyle the MUI TextField outline](/blogs/mui-textfield-remove-outline)
+- [Remove the border from an MUI TextField](/blogs/mui-textfield-remove-outline)
 - [Use the MUI Link with the Next.js Link in the App Router](/blogs/mui-link-with-nextjs-link)
 - [Why your MUI Divider is not showing in a flex container](/blogs/mui-divider-not-showing)
+- [How to make MUI tabs scroll](/blogs/mui-scrollable-tabs)
 
 ---
 
-I first answered these on Stack Overflow in 2021: [theme shadows](https://stackoverflow.com/a/65792931), [gradient text](https://stackoverflow.com/a/66397215) and [scrollable tabs](https://stackoverflow.com/a/65558950).
+I first answered these on Stack Overflow in 2021: [theme shadows](https://stackoverflow.com/a/65792931) and [gradient text](https://stackoverflow.com/a/66397215).

@@ -1,6 +1,6 @@
 ---
 title: 'Using the MUI Link with the Next.js Link in the App Router'
-description: "Pass next/link to the MUI Link's component prop. Server Components need one extra file."
+description: 'Fix "Functions cannot be passed directly to Client Components" when you give next/link to the MUI Link. It takes one small file.'
 date: 2026-10-07
 code: 'component={Link}'
 ---
@@ -117,9 +117,10 @@ My original answer was the one-liner `<Link component={NextjsLink}>`. At the tim
 
 ## More MUI answers
 
-- [Remove or restyle the MUI TextField outline](/blogs/mui-textfield-remove-outline)
+- [Remove the border from an MUI TextField](/blogs/mui-textfield-remove-outline)
 - [Why your MUI Divider is not showing in a flex container](/blogs/mui-divider-not-showing)
-- [MUI theme shadows, gradient text and scrollable tabs](/blogs/mui-theme-overrides)
+- [Override MUI theme shadows, plus gradient text](/blogs/mui-theme-overrides)
+- [How to make MUI tabs scroll](/blogs/mui-scrollable-tabs)
 
 ---
 

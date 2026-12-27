@@ -282,7 +282,7 @@ both are gone. Reduced motion: the light only, no ripple. Trackpad wheel only.
 
 On a fresh arrival at the home page, once per tab session, the mark assembles in the middle of the screen in the theme's ink, moves
 into the header logo (650 ms, centre linear in eased time, scale geometric), turns orange (350 ms) and the real SVG
-takes over in the same frame; the content rises from 100 ms into the move. It does not play on a reload, a second arrival in the same tab session
+takes over in the same frame; the content rises from 100 ms into the move. It does not play on a reload, for someone arriving from a search engine or an AI answer (they get the page at once), a second arrival in the same tab session
 (`sessionStorage['splash']`), from another page of the site (the header logo included) or by back and forward.
 `?splash=off` skips it (for screenshots and checks), `?splash=on` forces it.
 
@@ -292,7 +292,7 @@ takes over in the same frame; the content rises from 100 ms into the move. It do
   mosaic that resolves into the vector mark. (Machine, the plates that unfolded into the mark, was dropped on 30 Oct.)
 
 Mechanics: a page opts in with `<BaseLayout splash>` (only the home page does), which renders the pre-paint gate and the
-splash canvas. The gate plays it only when the navigation type is `navigate` with no same-origin referrer and the tab session has not
+splash canvas. The gate plays it only when the navigation type is `navigate` with no same-origin or search referrer and the tab session has not
 seen it;
 it adds `html.splash` (never under reduced motion), which hides `.mark` and `.rise` until the splash lands, and
 everything after the landing too (a screen taller than the hero shows it); that rises with the last fact row (500).
@@ -341,8 +341,8 @@ Sections, in order:
    stops at 36em. Nothing is sticky. ("How I work", four cards on working with models, was removed on 22 Dec: abstract
    claims with no proof. That work shows through posts.)
    - Blogs: the note "Notes on building for the web, and the problems I would rather solve once." (the same line as the
-     /blogs dek), then the newest post as `PostCard lead` (its cover at 16:10), the next three as rows (title, month),
-     then "Read all 7 posts" (`.all`, `--t-s`, 500, the live count) between hairlines, with a `--accent` arrow at the
+     /blogs dek), then the newest post that has a cover as `PostCard lead` (its cover at 16:10), the next three as rows (title, month),
+     then "Read all 8 posts" (`.all`, `--t-s`, 500, the live count) between hairlines, with a `--accent` arrow at the
      far end that slides 6px on hover (reduced motion: it stays).
    - Projects: the note "Tools I built for my own problems." Four items: Compare Components, Theme Genie, Helm for YouTube, Diver. Each has
      the name with its kind on the same line (`--t-xs`, muted), a
@@ -381,7 +381,7 @@ keep a post's `description` to about 90 characters.
 
 Laid out like the home page's Blogs (§5), top to bottom with no columns: the h1 "Blogs" (`--t-xl`) at the left margin,
 the dek "Notes on building for the web, and the problems I would rather solve once." (`--t-s`, `--muted`, max 36em,
-16px down) and a count ("7 posts since 2021", `--t-xs`, 12px down). Then, 56px under them (40px on a phone), the posts
+16px down) and a count ("8 posts since 2021", `--t-xs`, 12px down). Then, 56px under them (40px on a phone), the posts
 by year, newest first, on the home page's text edge (indented `clamp(0px, 7.8vw, 112px)`, at most 1040px wide): the year
 (`--t-xs`, `--muted`) on a hairline, then each post as the home page's wide row (`PostCard wide`): title, summary, "Mon
 YYYY · N min read" under it and the cover in the `--media` column at 2:1 (or its line of code when it has none), the
@@ -440,7 +440,7 @@ Every post is also served as Markdown at `/blogs/<slug>.md` (`[slug].md.ts`: tit
   A post can have its own: `src/assets/og/<slug>.png` is picked up by name (`card()` in `lib/blogs.ts`) and gets a hashed
   URL. It is the post's cover doodle over its title (Geist 600, 60px) and "rajiv.me", in the same centre square, made
   from `docs/v4-research/art/og/og-post.html`.
-- **Structured data** (`jsonLd` on `BaseLayout`): the home page is a schema.org `Person` (the real job title, New
+- **Structured data** (`jsonLd` on `BaseLayout`): the home page is a schema.org `Person` ("Software engineer", New
   Delhi, the socials, no employer); a post is a `BlogPosting` with its dates and author, and `og:type` `article`.
 - **Feed**: `/rss.xml` (`rss.xml.ts`, written by hand: titles, summaries, dates), linked from the head and the footer.
   `public/robots.txt` allows everything and points at the sitemap.

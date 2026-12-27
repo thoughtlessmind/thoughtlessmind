@@ -1,5 +1,9 @@
 /about /#about 301
 /about/ /#about 301
-/x /?utm_source=x 302
-/gh /?utm_source=github 302
-/in /?utm_source=linkedin 302
+/x /?utm_source=x 301
+/gh /?utm_source=github 301
+/in /?utm_source=linkedin 301
+/writing /blogs 301
+/writing/* /blogs/:splat 301
+/blog /blogs 301
+/blog/* /blogs/:splat 301

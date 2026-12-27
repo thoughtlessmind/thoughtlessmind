@@ -2,10 +2,11 @@
 title: 'Why your MUI Divider is not showing in a flex container'
 description: "An MUI Divider in a flex container can collapse to 0px. The flexItem prop brings it back."
 date: 2026-10-07
+updated: 2026-12-27
 code: '<Divider flexItem />'
 ---
 
-If your MUI Divider vanishes inside a flex container, it is still in the DOM; it is 0px wide. In a flex column with `alignItems: 'center'`, items are sized to their content, and the Divider's `<hr>` has no content. Add the `flexItem` prop, `<Divider flexItem />`, and it stretches across the container again. Everything here is checked against `@mui/material` 9.4.0, the current release.
+If your MUI Divider vanishes inside a flex container, it is still in the DOM; it is 0px wide. In a flex column with `alignItems: 'center'`, items are sized to their content, and the Divider's `<hr>` has no content. Add the `flexItem` prop, `<Divider flexItem />`, and it stretches across the container again. Everything here is checked against `@mui/material` 9.6.0, the current release on 27 December 2026.
 
 ## The layout that hides it
 
@@ -43,7 +44,7 @@ When I first answered this, I blamed `flex-shrink`. That was wrong. MUI sets `fl
 <Divider flexItem />
 ```
 
-`flexItem` adds two styles to the Divider: `align-self: stretch` and `height: auto`. `align-self` on an item overrides `align-items` on its container, so the Divider stretches across while the buttons stay centred. In 9.4.0 the Divider in the example goes from 0px to the full content width of the `Container`.
+`flexItem` adds two styles to the Divider: `align-self: stretch` and `height: auto`. `align-self` on an item overrides `align-items` on its container, so the Divider stretches across while the buttons stay centred. In 9.6.0 the Divider in the example goes from 0px to the full content width of the `Container`.
 
 The prop's description only mentions vertical dividers, but stretch applies to whichever axis is the cross axis, so it fixes a horizontal Divider in a column as well. If you'd rather say what you mean, these do the same job:
 
@@ -78,7 +79,7 @@ export default function FormatBar() {
 }
 ```
 
-In 9.4.0 this Divider goes from 0px tall to the height of the buttons. The vertical divider demos in the MUI docs use the same `orientation="vertical" flexItem` pair.
+In 9.6.0 this Divider goes from 0px tall to the height of the buttons. The vertical divider demos in the MUI docs use the same `orientation="vertical" flexItem` pair.
 
 One case `flexItem` can't fix: a horizontal Divider placed directly in a flex row. Its width is now the main axis, sized from its content, so it is 0px wide again. Stretch only works on the cross axis, which in a row is height, so it stays 0px wide with `flexItem` too. If you wanted a vertical line, use `orientation="vertical"`. If you wanted a line under the row, move the Divider out of it.
 
@@ -91,9 +92,10 @@ One case `flexItem` can't fix: a horizontal Divider placed directly in a flex ro
 
 ## More MUI answers
 
-- [Remove or restyle the MUI TextField outline](/blogs/mui-textfield-remove-outline)
+- [Remove the border from an MUI TextField](/blogs/mui-textfield-remove-outline)
 - [Use the MUI Link with the Next.js Link in the App Router](/blogs/mui-link-with-nextjs-link)
-- [MUI theme shadows, gradient text and scrollable tabs](/blogs/mui-theme-overrides)
+- [Override MUI theme shadows, plus gradient text](/blogs/mui-theme-overrides)
+- [How to make MUI tabs scroll](/blogs/mui-scrollable-tabs)
 
 ---
 

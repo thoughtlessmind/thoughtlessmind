@@ -2,6 +2,7 @@
 title: 'Tooltips with CSS only'
 description: 'Two pseudo-elements and a data attribute are enough for most tooltips. No library required.'
 date: 2021-01-17
+updated: 2026-12-27
 code: 'content: attr(data-tooltip);'
 ---
 
@@ -20,12 +21,12 @@ This post builds a tooltip with one data attribute and a pseudo-element. There i
 Put a `data-tooltip` attribute on the element that should show the tooltip. The attribute value is the tooltip text.
 
 ```html title="index.html"
-<span data-tooltip="Tooltip text">
-  Hover on me to see the tooltip
-</span>
+<button type="button" data-tooltip="Tooltip text">
+  Hover or focus me to see the tooltip
+</button>
 ```
 
-That is the whole HTML change.
+That is the whole HTML change. Use something that takes keyboard focus, such as a button or a link: a plain `<span>` never gets focus, so keyboard users would never see its tooltip.
 
 ## The tooltip
 
@@ -58,10 +59,11 @@ Select every element that has the attribute, make it a positioning context, and 
 }
 ```
 
-At this point the pseudo-element exists but `scale(0)` keeps it invisible. Reveal it on hover by scaling back to 1.
+At this point the pseudo-element exists but `scale(0)` keeps it invisible. Reveal it on hover and on keyboard focus by scaling back to 1.
 
 ```css title="styles.css"
-[data-tooltip]:hover::after {
+[data-tooltip]:hover::after,
+[data-tooltip]:focus-visible::after {
   transform: translate(-50%, 8px) scale(1);
 }
 ```
@@ -70,7 +72,7 @@ At this point the pseudo-element exists but `scale(0)` keeps it invisible. Revea
 
 ## Adding an arrow
 
-A second pseudo-element gives you the small pointer. It is a zero-size box with one coloured border, centred under the trigger and shown with the same hover rule.
+A second pseudo-element gives you the small pointer. It is a zero-size box with one coloured border, centred under the trigger and shown with the same two selectors.
 
 ```css title="styles.css"
 [data-tooltip]::before {
@@ -85,7 +87,8 @@ A second pseudo-element gives you the small pointer. It is a zero-size box with 
   transition: transform 140ms;
 }
 
-[data-tooltip]:hover::before {
+[data-tooltip]:hover::before,
+[data-tooltip]:focus-visible::before {
   transform: translate(-50%, -4px) scale(1);
 }
 ```
@@ -94,7 +97,7 @@ A second pseudo-element gives you the small pointer. It is a zero-size box with 
 
 From here on, any element that needs a tooltip gets `data-tooltip="text"` and nothing else. The demo is on [CodePen](https://codepen.io/thoughtlessmind/pen/rNMoLWo).
 
-Two things this version does not do: it cannot detect the viewport edge, and it will not show on keyboard focus unless you add `:focus-visible` next to `:hover`. Add the second one; it is one selector. I later packaged this pattern, with light and dark themes and four positions, as [css-only-tooltip](https://www.npmjs.com/package/css-only-tooltip) on npm.
+One thing this version does not do: it cannot detect the viewport edge. I later packaged this pattern, with light and dark themes and four positions, as [css-only-tooltip](https://www.npmjs.com/package/css-only-tooltip) on npm.
 
 ---
 

@@ -124,7 +124,7 @@ const cardUrl = new URL(card.src, Astro.site).href;
         <script is:inline>
           // Splash gate: decided before paint, so the page starts hidden instead of flashing. It plays once per tab
           // session, on a fresh arrival only: not on a reload, not after a click from this site (the header logo
-          // included), not on back or forward. Never under reduced motion; ?splash=off skips it, ?splash=on forces it.
+          // included), not from a search result, not on back or forward. Never under reduced motion; ?splash=off skips it, ?splash=on forces it.
           // If the splash has not started within 2.5 s (its script failed or is slow), show the page anyway.
           (() => {
             const root = document.documentElement;
@@ -135,9 +135,11 @@ const cardUrl = new URL(card.src, Astro.site).href;
             if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
             if (q !== 'on') {
               const type = performance.getEntriesByType('navigation')[0]?.type;
-              let internal = false;
-              try { internal = new URL(document.referrer).origin === location.origin; } catch {}
-              if (type !== 'navigate' || internal) return;
+              let from;
+              try { from = new URL(document.referrer); } catch {}
+              if (type !== 'navigate' || from?.origin === location.origin) return;
+              // Someone arriving from a search or an AI answer came for the page: show it at once.
+              if (/(^|\.)(google|bing|duckduckgo|yahoo|ecosia|perplexity|chatgpt)\./.test(from?.hostname)) return;
               try {
                 if (sessionStorage.getItem('splash')) return;
                 sessionStorage.setItem('splash', '1');

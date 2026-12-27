@@ -14,7 +14,7 @@ export const SITE = {
   socials: {
     github: 'https://github.com/thoughtlessmind',
     linkedin: 'https://www.linkedin.com/in/thoughtlessmind/',
-    stackoverflow: 'https://stackoverflow.com/users/11222282/rajiv',
+    stackoverflow: 'https://stackoverflow.com/users/11222282/rajiv-kumar',
     x: 'https://x.com/rajiv_x_',
   },
   // The header nav, in the home page's section order. `spy` is the home page section the scroll spy matches.

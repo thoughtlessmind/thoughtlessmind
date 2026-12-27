@@ -1,5 +1,5 @@
 ---
-title: 'Function overloads in TypeScript'
+title: 'TypeScript function overloads: when the return type depends on a flag'
 description: 'Multiple signatures, one implementation: how overloads make a flexible function type-safe.'
 date: 2023-08-09
 code: 'function f(x: string): string;'
