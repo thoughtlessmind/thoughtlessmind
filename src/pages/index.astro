@@ -24,7 +24,6 @@ const tools = [
       'An agent can search the same live prices through one MCP tool.',
       'Paste a parts list to see the lowest total across stores.',
     ],
-    go: 'Compare part prices',
     href: 'https://compareparts.3dfox.ai',
   },
   {
@@ -36,7 +35,6 @@ const tools = [
       'One queue shared by every tab, still there after a restart.',
       'Hides Shorts, plus the feed and comments in focus mode.',
     ],
-    go: 'Get it for Chrome',
     href: 'https://chromewebstore.google.com/detail/helm-for-youtube/eddgjdpcpplgboddgibajnbncdepjdgg',
   },
   {
@@ -45,7 +43,6 @@ const tools = [
     meta: 'Chrome extension',
     text: 'Outlines every element on a page, so you can see how a layout is built.',
     points: ['One click turns the outlines on, another turns them off.', 'Open source, under the MIT licence.'],
-    go: 'Get it for Chrome',
     href: 'https://chrome.google.com/webstore/detail/diver/onfnfdmnccoaknhjinebmlncejnofhoc',
   },
 ];
@@ -164,7 +161,10 @@ const person = {
           <li class="feat">
             <div>
               <div class="hd">
-                <h3 class="pn">{t.name}</h3>
+                <h3 class="pn">
+                  <a class="go" href={t.href} rel="noopener" target="_blank" data-umami-event="project" data-umami-event-name={t.name}>
+                    {t.name}<span class="sr-only"> (opens in a new tab)</span></a>
+                </h3>
                 <p class="kind">{t.meta}</p>
               </div>
               <p class="cs">{t.text}</p>
@@ -173,17 +173,6 @@ const person = {
                   <li>{x}</li>
                 ))}
               </ul>
-              <a
-                class="go"
-                href={t.href}
-                rel="noopener"
-                target="_blank"
-                aria-label={`${t.go}: ${t.name} (opens in a new tab)`}
-                data-umami-event="project"
-                data-umami-event-name={t.name}
-              >
-                {t.go}
-              </a>
             </div>
             <div class:list={['shot', t.id]} aria-hidden="true">
               {t.id === 'compare' && <img src={compare.src} alt="" width={compare.width} height={compare.height} loading="lazy" decoding="async" />}
@@ -419,16 +408,18 @@ const person = {
       }
     }
   }
-  /* A project: a small picture on the text edge and its text right beside it, about as tall, so rows end evenly. The link covers the whole
+  /* A project: a small picture on the text edge and its text close beside it, about as tall. Clear space, not a
+     hairline, parts one from the next, and it is much wider than any gap inside. The link covers the whole
      item, so the picture is clickable too. */
   .feat {
     position: relative;
     display: grid;
-    grid-template-columns: var(--media) minmax(0, 1fr);
-    gap: 32px;
+    grid-template-columns: 208px minmax(0, 1fr);
+    gap: 24px;
     align-items: start;
-    padding-block: 24px;
-    border-top: 1px solid var(--line);
+  }
+  .feat + .feat {
+    margin-top: 64px;
   }
   .feat .pn {
     font-size: var(--t-sm);
@@ -545,27 +536,28 @@ const person = {
     text-wrap: pretty;
   }
   .feat .cs {
-    margin-top: 6px;
+    margin-top: 8px;
     color: var(--ink);
   }
   /* The brief reads first, in ink at the body size, on one line where the column allows. The points step in under the brief with quiet dots:
-     the title and link already carry the accent. */
+     the title already carries the accent. */
   .feat :is(.cs, .wk) {
     max-width: none;
   }
   .feat .wk {
-    margin-top: 10px;
+    margin-top: 16px;
     font-size: var(--t-xs);
     padding-left: 20px;
+  }
+  .feat .wk li + li {
+    margin-top: 8px;
   }
   .feat .wk li::marker {
     color: var(--muted);
   }
   .go {
-    display: inline-block;
-    margin-top: 12px;
-    font-size: var(--t-xs);
     text-decoration: underline;
+    text-decoration-color: var(--muted);
     text-decoration-thickness: 1px;
     text-underline-offset: 0.22em;
   }
@@ -580,9 +572,6 @@ const person = {
     a:hover > .pn,
     .feat:has(.go:hover) .pn {
       color: var(--accent);
-    }
-    .go:hover {
-      text-decoration-thickness: 2px;
     }
   }
   a:is(:focus-visible, :active) > .pn,
@@ -929,9 +918,12 @@ const person = {
       grid-template-columns: minmax(0, 1fr);
       gap: 16px;
     }
+    .feat + .feat {
+      margin-top: 56px;
+    }
     .shot {
       aspect-ratio: auto;
-      height: 150px;
+      height: 132px;
     }
     .row {
       padding-block: 16px;
