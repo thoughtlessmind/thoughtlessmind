@@ -333,7 +333,9 @@ Sections, in order:
    section's content 40px under them (24px on a phone), indented `clamp(0px, 7.8vw, 112px)` (112px at 1440, none on a
    phone) and at most 1040px wide. **One alignment system**: that indent is the only text edge below the landing.
    One large-item shape (24px padding on a `--line` hairline; text and picture in two equal columns, 48px apart; title
-   in `--t-m`; on a phone the picture sits over the text) carries the lead post and every project. The other posts are
+   in `--t-m`; on a phone the picture sits over the text) carries the lead post. A project is the same shape made compact: 24px
+   padding, the text first and a `--media` (240px) picture on the right, 150px tall over the text on a phone, with
+   the title in `--t-sm` and the rest in `--t-xs`. The other posts are
    one-line rows (`.row`, 18px padding on a hairline: the title in `--t-s` 500, a `--t-xs` muted date on the right). Body text
    stops at 36em. Nothing is sticky. ("How I work", four cards on working with models, was removed on 22 Dec: abstract
    claims with no proof. That work shows through posts.)
@@ -344,9 +346,9 @@ Sections, in order:
    - Projects: the note "Tools I built for my own problems." Four large items: Compare Components, Helm for YouTube, Orca, Diver. Each has
      the name, its kind (`--t-xs`, muted; Orca adds "Coming soon" in `--accent` and has no link until it ships), a
      sentence, two to four points with `--accent` markers, and "Get it for Chrome" underlined, whose hit area is the
-     whole item. The picture is a 16:10 `--panel` frame with a `--frame` border: Compare Components' phone page
+     whole item. The picture is a small 16:10 `--panel` frame with a `--frame` border: Compare Components' phone page
      (`assets/projects/compare.webp`) and Helm's toolbar popup rising out of
-     the bottom (`assets/projects/helm.webp`, cropped from its store screenshot, at most 300px wide), Orca's popover
+     the bottom (`assets/projects/helm.webp`, cropped from its store screenshot, both 216px wide with 12px around them), Orca's popover
      and Diver's outlined page drawn in HTML. Claims come from each project's README or spec. `llms.txt` lists the
      released ones. No "Finished" labels or years: they made working tools read as abandoned.
    - Experience: the note "The teams I’ve built with, newest first." A timeline: per job a 44px `--tile` (radius 11px)

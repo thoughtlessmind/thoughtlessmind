@@ -396,7 +396,7 @@ const person = {
   }
   /* Every section below the landing reads top to bottom: the h2 and its note at the margin, then the content 40px
      under them on the text edge (`.indent`, global.css). Blogs opens with one large item (text and picture in
-     two equal columns), then one-line rows; every project is a large item. Body text stops at 36em (about 68 characters). */
+     two equal columns), then one-line rows; every project is a compact item. Body text stops at 36em (about 68 characters). */
   .sec > :last-child {
     margin-top: 40px;
   }
@@ -436,19 +436,19 @@ const person = {
       }
     }
   }
-  /* A project: the text, then its picture in a frame the size of the lead post's cover. The link covers the whole
+  /* A project: the text leads, and a small picture sits in the same right-hand column as the Experience dates. The link covers the whole
      item, so the picture is clickable too. */
   .feat {
     position: relative;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr) var(--media);
     gap: 48px;
     align-items: start;
-    padding-block: 24px 40px;
+    padding-block: 24px;
     border-top: 1px solid var(--line);
   }
   .feat .pn {
-    font-size: var(--t-m);
+    font-size: var(--t-sm);
   }
   .kind {
     margin-top: 4px;
@@ -470,14 +470,19 @@ const person = {
   /* Compare Components and Helm: the screenshot rises out of the bottom of the frame. */
   .shot:is(.compare, .helm) {
     place-items: start center;
-    padding: 32px 32px 0;
+    padding: 12px 12px 0;
   }
   .shot img {
-    width: min(300px, 100%);
+    width: min(216px, 100%);
     height: auto;
-    border-radius: 12px 12px 0 0;
+    border-radius: 8px 8px 0 0;
   }
-  /* Orca: its popover with a timer an agent started, set at its own sizes. */
+  /* Orca's and Diver's drawings are set at their own sizes, then scaled to fit the small frame. */
+  .or,
+  .dv {
+    zoom: 0.7;
+  }
+  /* Orca: its popover with a timer an agent started. */
   .or {
     display: grid;
     gap: 4px;
@@ -591,11 +596,14 @@ const person = {
     text-wrap: pretty;
   }
   .feat .cs {
-    margin-top: 12px;
+    margin-top: 8px;
+  }
+  .feat :is(.cs, .wk) {
+    font-size: var(--t-xs);
   }
   .go {
     display: inline-block;
-    margin-top: 20px;
+    margin-top: 12px;
     font-size: var(--t-xs);
     text-decoration: underline;
     text-decoration-thickness: 1px;
@@ -934,10 +942,12 @@ const person = {
     }
     .feat {
       grid-template-columns: minmax(0, 1fr);
-      gap: 24px;
+      gap: 16px;
     }
     .shot {
       order: -1;
+      aspect-ratio: auto;
+      height: 150px;
     }
     .row {
       padding-block: 16px;
